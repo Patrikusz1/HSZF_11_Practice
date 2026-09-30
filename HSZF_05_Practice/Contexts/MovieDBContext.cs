@@ -1,7 +1,7 @@
-﻿using HSZF_04_Practice.Entities;
+﻿using HSZF_05_Practice.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace HSZF_04_Practice.Contexts
+namespace HSZF_05_Practice.Contexts
 {
     public class MovieDBContext : DbContext
     {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace HSZF_04_Practice.Entities
+namespace HSZF_05_Practice.Entities
 {
     [Table("Directors")]
     public class Director

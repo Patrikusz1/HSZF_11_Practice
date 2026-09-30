@@ -1,9 +1,9 @@
-﻿using HSZF_04_Practice.Contexts;
-using HSZF_04_Practice.Entities;
+﻿using HSZF_05_Practice.Contexts;
+using HSZF_05_Practice.Entities;
 using Microsoft.EntityFrameworkCore;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace HSZF_04_Practice
+namespace HSZF_05_Practice
 {
     internal class Program
     {
