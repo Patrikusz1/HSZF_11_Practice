@@ -30,4 +30,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\HSZF_05_Practice.BusinessLogic\HSZF_05_Practice.BusinessLogic.csproj" />
+    <ProjectReference Include="..\HSZF_05_Practice.DataAccess\HSZF_05_Practice.DataAccess.csproj" />
+    <ProjectReference Include="..\HSZF_05_Practice.Shared\HSZF_05_Practice.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
