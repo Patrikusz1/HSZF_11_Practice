@@ -1,7 +1,5 @@
-﻿using HSZF_05_Practice.Contexts;
-using HSZF_05_Practice.Entities;
+﻿using HSZF_05_Practice.DataAccess.Contexts;
 using Microsoft.EntityFrameworkCore;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace HSZF_05_Practice
 {
