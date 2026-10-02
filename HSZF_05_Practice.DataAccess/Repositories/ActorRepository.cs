@@ -1,0 +1,13 @@
+﻿using HSZF_05_Practice.DataAccess.Contexts;
+using HSZF_05_Practice.DataAccess.Interfaces;
+using HSZF_05_Practice.Shared.Entities;
+
+namespace HSZF_05_Practice.DataAccess.Repositories
+{
+    public class ActorRepository : RepositoryBase<int, Actor>, IActorRepository
+    {
+        public ActorRepository(MovieDBContext context) : base(context)
+        {
+        }
+    }
+}
