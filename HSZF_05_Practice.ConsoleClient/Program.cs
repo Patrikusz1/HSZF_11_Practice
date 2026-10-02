@@ -1,7 +1,7 @@
 ﻿using HSZF_05_Practice.DataAccess.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace HSZF_05_Practice
+namespace HSZF_05_Practice.ConsoleClient
 {
     internal class Program
     {
