@@ -1,7 +1,9 @@
-﻿using HSZF_05_Practice.BusinessLogic.Interfaces;
+﻿using ConsoleTools;
+using HSZF_05_Practice.BusinessLogic.Interfaces;
 using HSZF_05_Practice.BusinessLogic.Services;
 using HSZF_05_Practice.DataAccess.Contexts;
 using HSZF_05_Practice.DataAccess.Repositories;
+using HSZF_05_Practice.Shared.Entities;
 
 namespace HSZF_05_Practice.ConsoleClient
 {
@@ -21,21 +23,123 @@ namespace HSZF_05_Practice.ConsoleClient
             var movieService = new MovieService(movieRepository, roleRepository, directorRepository);
             var roleService = new RoleService(roleRepository, actorRepository, movieRepository);
 
-            FilmsWithDirectorData(movieService);
+            ConsoleMenu consoleMenu = GetMenu(personService, movieService, roleService);
 
-            RolesByActors(roleService);
-
-            RolesByActorsWithEagerLoad(roleService);
-
-            MoviesWithRoles(movieService);
-
-            DirectorStat(personService);
-
-            ActorPairsInSameMovies(personService);
-
-            Console.ReadLine();
+            consoleMenu.Show();
         }
 
+        private static ConsoleMenu GetMenu(PersonService personService, MovieService movieService, RoleService roleService)
+        {
+            var consoleMenu = new ConsoleMenu();
+
+            consoleMenu
+                .Add("Director", GetDirectorSubMenu(personService).Show)
+                // TODO: Add similar menu items for Actor, Movie, and Role management
+                .Add("Query #1: Films with Director Data", () =>
+                {
+                    FilmsWithDirectorData(movieService);
+
+                    Console.ReadLine();
+                })
+                .Add("Query #2: Roles by actors", () =>
+                {
+                    RolesByActors(roleService);
+
+                    Console.ReadLine();
+                })
+                .Add("Query #2: Roles by actors with eager load", () =>
+                {
+                    RolesByActorsWithEagerLoad(roleService);
+
+                    Console.ReadLine();
+                })
+                .Add("Query #3: Movies with roles", () =>
+                {
+                    MoviesWithRoles(movieService);
+
+                    Console.ReadLine();
+                })
+                .Add("Query #4: Director stats", () =>
+                {
+                    DirectorStat(personService);
+
+                    Console.ReadLine();
+                })
+                .Add("Query #5: Actor pairs in same movies", () =>
+                {
+                    ActorPairsInSameMovies(personService);
+
+                    Console.ReadLine();
+                })
+                .Add("Quit", () =>
+                {
+                    Environment.Exit(0);
+                });
+            return consoleMenu;
+        }
+
+        private static ConsoleMenu GetDirectorSubMenu(IPersonService personService)
+        {
+            return new ConsoleMenu([], 1)
+            .Add("List all", () =>
+            {
+                foreach (var director in personService.GetAllDirectors())
+                {
+                    Console.WriteLine($"Id: {director.Id}, Name: {director.Name}");
+                }
+
+                Console.ReadLine();
+            })
+            .Add("Create", () =>
+            {
+                Console.Write("Enter director name: ");
+                var name = Console.ReadLine();
+
+                var director = new Director
+                {
+                    Name = name
+                };
+                personService.CreateDirector(director);
+
+                Console.WriteLine($"Director created with Id: {director.Id}");
+
+                Console.ReadLine();
+            })
+            .Add("Update", () =>
+            {
+                Console.Write("Enter director Id to update: ");
+                var id = int.Parse(Console.ReadLine());
+
+                var existingDirector = personService.GetDirectorById(id);
+
+                if (existingDirector == null)
+                {
+                    Console.WriteLine("Director not found.");
+                    return;
+                }
+
+                Console.Write($"Enter new name for director (current: {existingDirector.Name}): ");
+                var newName = Console.ReadLine();
+
+                existingDirector.Name = newName;
+
+                personService.UpdateDirector(existingDirector);
+
+                Console.WriteLine("Director updated successfully.");
+
+                Console.ReadLine();
+            })
+            .Add("Delete", () =>
+            {
+                Console.Write("Enter director Id to delete: ");
+                var id = int.Parse(Console.ReadLine());
+
+                personService.DeleteDirector(id);
+
+                Console.WriteLine("Director deleted successfully.");
+            })
+            .Add("Back to main menu", ConsoleMenu.Close);
+        }
         private static void ActorPairsInSameMovies(IPersonService personService)
         {
             // Query5
