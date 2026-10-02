@@ -1,4 +1,5 @@
 ﻿using HSZF_05_Practice.BusinessLogic.Interfaces;
+using HSZF_05_Practice.BusinessLogic.Models;
 using HSZF_05_Practice.DataAccess.Interfaces;
 using HSZF_05_Practice.Shared.Entities;
 
@@ -8,11 +9,13 @@ namespace HSZF_05_Practice.BusinessLogic.Services
     {
         IDirectorRepository directorRepository;
         IActorRepository actorRepository;
+        IRoleRepository roleRepository;
 
-        public PersonService(IDirectorRepository directorRepository, IActorRepository actorRepository) // Dependency Injection
+        public PersonService(IDirectorRepository directorRepository, IActorRepository actorRepository, IRoleRepository roleRepository) // Dependency Injection
         {
             this.directorRepository = directorRepository;
             this.actorRepository = actorRepository;
+            this.roleRepository = roleRepository;
         }
 
         #region Director CRUD
@@ -105,28 +108,28 @@ namespace HSZF_05_Practice.BusinessLogic.Services
             return actorRepository.GetById(id);
         }
 
-        public void CreateActor(Actor Actor)
+        public void CreateActor(Actor actor)
         {
             // TODO: check permission
 
             // TODO: validate Actor data
-            if (string.IsNullOrWhiteSpace(Actor.Name))
+            if (string.IsNullOrWhiteSpace(actor.Name))
             {
                 throw new ArgumentException("Actor name cannot be empty."); // Or collect into a result object
             }
 
-            var result = actorRepository.Create(Actor);
-            Actor.Id = result.Id; // Update the Actor object with the generated ID
+            var result = actorRepository.Create(actor);
+            actor.Id = result.Id; // Update the Actor object with the generated ID
 
             // TODO: log the creation
         }
 
-        public void UpdateActor(Actor Actor)
+        public void UpdateActor(Actor actor)
         {
             // TODO: check permission
 
             // Get existing Actor to ensure it exists before updating
-            var existingActor = actorRepository.GetById(Actor.Id);
+            var existingActor = actorRepository.GetById(actor.Id);
 
             if (existingActor == null)
             {
@@ -134,7 +137,7 @@ namespace HSZF_05_Practice.BusinessLogic.Services
             }
 
             // Copy only the properties that can be updated
-            existingActor.Name = Actor.Name;
+            existingActor.Name = actor.Name;
 
             // TODO: validate Actor data
             if (string.IsNullOrWhiteSpace(existingActor.Name))
@@ -163,6 +166,56 @@ namespace HSZF_05_Practice.BusinessLogic.Services
 
         #endregion
 
+        /// <summary>
+        /// Query 5: Get actor pairs who have acted in at least 2 common movies, ordered by first actor name and then second actor name.
+        /// </summary>
+        /// <returns></returns>
+        public List<ActorPairs> GetActorPairsInSameMovies()
+        {
+            var actorPairs = from actor1 in roleRepository.GetAll()
+                             join actor2 in roleRepository.GetAll()
+                                on actor1.MovieId equals actor2.MovieId
+                             where actor1.Id < actor2.Id // This is necessary for prevent row duplication A - B vs B - A
+                             select new
+                             {
+                                 Act1Name = actor1.Actor.Name,
+                                 Act2Name = actor2.Actor.Name,
+                                 MovieId = actor1.MovieId
+                             };
 
+
+            var groupedActorPairs = from actors in actorPairs
+                                    group actors by new { actors.Act1Name, actors.Act2Name } into grouped
+                                    select new ActorPairs
+                                    {
+                                        FirstActorName = grouped.Key.Act1Name,
+                                        SecondActorName = grouped.Key.Act2Name,
+                                        CommonMoviesCount = grouped.Count()
+                                    };
+
+            var filteredOrderedActorPairs = groupedActorPairs.Where(x => x.CommonMoviesCount >= 2).OrderBy(x => x.FirstActorName).ThenBy(x => x.SecondActorName);
+
+            return filteredOrderedActorPairs.ToList();
+        }
+
+        /// <summary>
+        /// Query 4: Get director statistics for directors who have directed at least 2 movies, including the number of movies, average rating, total income, and highest income.
+        /// </summary>
+        /// <returns></returns>
+        public List<DirectorStat> GetDirectorStat()
+        {
+            var directors = from d in directorRepository.GetAll()
+                            where d.Movies.Count() >= 2 // LazyLoad!!
+                            select new DirectorStat()
+                            {
+                                DirectorName = d.Name,
+                                NumberOfMovies = d.Movies.Count(),
+                                AverageRating = d.Movies.Select(x => x.Rating).Average(), // Not necessary the select
+                                TotalIncome = d.Movies.Sum(x => x.Income),
+                                HighestIncome = d.Movies.Max(x => x.Income)
+                            };
+
+            return directors.ToList(); // Note: not necessary to create local variable, but for debugging purpose, it is better to create a local variable
+        }
     }
 }

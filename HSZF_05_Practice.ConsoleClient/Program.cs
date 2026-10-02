@@ -1,4 +1,7 @@
-﻿using HSZF_05_Practice.DataAccess.Contexts;
+﻿using HSZF_05_Practice.BusinessLogic.Interfaces;
+using HSZF_05_Practice.BusinessLogic.Services;
+using HSZF_05_Practice.DataAccess.Contexts;
+using HSZF_05_Practice.DataAccess.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace HSZF_05_Practice.ConsoleClient
@@ -10,6 +13,13 @@ namespace HSZF_05_Practice.ConsoleClient
             Console.WriteLine("Movie DB handler app");
 
             var context = new MovieDBContext();
+            var directorRepository = new DirectorRepository(context);
+            var actorRepository = new ActorRepository(context);
+            var roleRepository = new RoleRepository(context);
+            var movieRepository = new MovieRepository(context);
+
+            var personService = new PersonService(directorRepository, actorRepository, roleRepository);
+
             //BasicDataListingWithLazyLoadingTest(context);
 
             //FilmsWithDirectorData(context);
@@ -18,67 +28,36 @@ namespace HSZF_05_Practice.ConsoleClient
 
             //MoviesWithRoles(context);
 
-            //DirectorStat(context);
+            DirectorStat(personService);
 
-            ActorPairsInSameMovies(context);
+            ActorPairsInSameMovies(personService);
 
             Console.ReadLine();
         }
 
-        private static void ActorPairsInSameMovies(MovieDBContext context)
+        private static void ActorPairsInSameMovies(IPersonService personService)
         {
             // Query5
             Console.WriteLine("--- Query #5: Actor pairs in same movies ---");
-            var actorPairs = from actor1 in context.Roles
-                             join actor2 in context.Roles
-                                on actor1.MovieId equals actor2.MovieId
-                             where actor1.Id < actor2.Id // This is necessary for prevent row duplication A - B vs B - A
-                             select new
-                             {
-                                 Act1Name = actor1.Actor.Name,
-                                 Act2Name = actor2.Actor.Name,
-                                 MovieId = actor1.MovieId
-                             };
 
+            var actorPairs = personService.GetActorPairsInSameMovies();
 
-            var groupedActorPairs = from actors in actorPairs
-                                    group actors by new { actors.Act1Name, actors.Act2Name } into grouped
-                                    select new
-                                    {
-                                        grouped.Key.Act1Name,
-                                        grouped.Key.Act2Name,
-                                        MovieCount = grouped.Count()
-                                    };
-
-            var filteredOrderedActorPairs = groupedActorPairs.Where(x => x.MovieCount >= 2).OrderBy(x => x.Act1Name).ThenBy(x => x.Act2Name);
-
-
-
-            foreach (var actor in filteredOrderedActorPairs)
+            foreach (var actor in actorPairs)
             {
-                Console.WriteLine(actor.ToString());
+                Console.WriteLine(actor);
             }
         }
 
-        private static void DirectorStat(MovieDBContext context)
+        private static void DirectorStat(IPersonService personService)
         {
             //Query 4
             Console.WriteLine("--- Query #4: DirectorStats ---");
 
-            var directors = from d in context.Directors
-                            where d.Movies.Count() >= 2 // LazyLoad!!
-                            select new
-                            {
-                                d.Name,
-                                NumberOfMovies = d.Movies.Count(),
-                                AvgRating = d.Movies.Select(x => x.Rating).Average(), // Not necessary the select
-                                TotalIncome = d.Movies.Sum(x => x.Income),
-                                HighestIncome = d.Movies.Max(x => x.Income)
-                            };
+            var directors = personService.GetDirectorStat();
 
             foreach (var director in directors)
             {
-                Console.WriteLine("{0} | Number of movies: {1} | AvgRating: {2} | Total Inc.: {3} | Highest Inc.: {4}", director.Name, director.NumberOfMovies, director.AvgRating, director.TotalIncome, director.HighestIncome);
+                Console.WriteLine("{0} | Number of movies: {1} | AvgRating: {2} | Total Inc.: {3} | Highest Inc.: {4}", director.DirectorName, director.NumberOfMovies, director.AverageRating, director.TotalIncome, director.HighestIncome);
             }
         }
 
