@@ -1,6 +1,7 @@
 ﻿using HSZF_05_Practice.DataAccess.Contexts;
 using HSZF_05_Practice.DataAccess.Interfaces;
 using HSZF_05_Practice.Shared.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace HSZF_05_Practice.DataAccess.Repositories
 {
@@ -8,6 +9,20 @@ namespace HSZF_05_Practice.DataAccess.Repositories
     {
         public RoleRepository(MovieDBContext context) : base(context)
         {
+        }
+
+        public IQueryable<Role> GetAll(bool withRelated)
+        {
+            if (withRelated) // In real application we want to granulate the includes with a configuration object. We don't have any time for that :(
+            {
+                return context.Roles
+                    .Include(r => r.Actor)
+                    .Include(r => r.Movie);
+            }
+            else
+            {
+                return GetAll();
+            }
         }
     }
 }

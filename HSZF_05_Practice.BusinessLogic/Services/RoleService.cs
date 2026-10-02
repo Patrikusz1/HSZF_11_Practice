@@ -1,4 +1,5 @@
 ﻿using HSZF_05_Practice.BusinessLogic.Interfaces;
+using HSZF_05_Practice.BusinessLogic.Models;
 using HSZF_05_Practice.DataAccess.Interfaces;
 using HSZF_05_Practice.Shared.Entities;
 
@@ -7,10 +8,14 @@ namespace HSZF_05_Practice.BusinessLogic.Services
     public class RoleService : IRoleService
     {
         IRoleRepository roleRepository;
+        IActorRepository actorRepository;
+        IMovieRepository movieRepository;
 
-        public RoleService(IRoleRepository roleRepository) // Dependency Injection
+        public RoleService(IRoleRepository roleRepository, IActorRepository actorRepository, IMovieRepository movieRepository) // Dependency Injection
         {
             this.roleRepository = roleRepository;
+            this.actorRepository = actorRepository;
+            this.movieRepository = movieRepository;
         }
 
         public List<Role> GetAll()
@@ -91,6 +96,55 @@ namespace HSZF_05_Practice.BusinessLogic.Services
             // TODO: check permission
 
             roleRepository.Delete(id); // now we can delete the role without checking if it exists first, as the repository will handle that and throw an exception if it doesn't exist. This is just an example, in a real application we might want to check if the role exists first and throw a more specific exception.
+        }
+
+        /// <summary>
+        /// Query #2: Get actors with their roles in movies up to role priority 5
+        /// </summary>
+        /// <returns></returns>
+        public List<RoleDisplay> GetRolesByActors()
+        {
+            var actorsWithRoles = (from actor in actorRepository.GetAll()
+                                   join role in roleRepository.GetAll()
+                                     on actor.Id equals role.ActorId
+                                   join movie in movieRepository.GetAll()
+                                     on role.MovieId equals movie.Id
+                                   where role.Priority <= 5
+                                   orderby actor.Name
+                                   select new RoleDisplay()
+                                   {
+                                       ActorId = actor.Id,
+                                       MovieId = movie.Id,
+                                       ActorName = actor.Name,
+                                       MovieTitle = movie.Title,
+                                       RoleName = role.Name,
+                                       Priority = role.Priority,
+                                   }).ToList();
+
+            return actorsWithRoles;
+        }
+
+
+        /// <summary>
+        /// Query #2: Get actors with their roles in movies up to role priority 5
+        /// </summary>
+        /// <returns></returns>
+        public List<RoleDisplay> GetRolesByActorsWithEagerLoad()
+        {
+            var actorsWithRoles2 = (from role in roleRepository.GetAll(true)
+                                    where role.Priority <= 5
+                                    orderby role.Actor.Name
+                                    select new RoleDisplay()
+                                    {
+                                        ActorId = role.ActorId,
+                                        MovieId = role.MovieId,
+                                        ActorName = role.Actor.Name,
+                                        MovieTitle = role.Movie.Title,
+                                        RoleName = role.Name,
+                                        Priority = role.Priority,
+                                    }).ToList();
+
+            return actorsWithRoles2;
         }
     }
 }

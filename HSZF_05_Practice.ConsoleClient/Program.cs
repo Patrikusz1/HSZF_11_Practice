@@ -2,7 +2,6 @@
 using HSZF_05_Practice.BusinessLogic.Services;
 using HSZF_05_Practice.DataAccess.Contexts;
 using HSZF_05_Practice.DataAccess.Repositories;
-using Microsoft.EntityFrameworkCore;
 
 namespace HSZF_05_Practice.ConsoleClient
 {
@@ -20,12 +19,13 @@ namespace HSZF_05_Practice.ConsoleClient
 
             var personService = new PersonService(directorRepository, actorRepository, roleRepository);
             var movieService = new MovieService(movieRepository, roleRepository, directorRepository);
-
-            //BasicDataListingWithLazyLoadingTest(context);
+            var roleService = new RoleService(roleRepository, actorRepository, movieRepository);
 
             FilmsWithDirectorData(movieService);
 
-            //RolesByActors(context);
+            RolesByActors(roleService);
+
+            RolesByActorsWithEagerLoad(roleService);
 
             MoviesWithRoles(movieService);
 
@@ -75,50 +75,29 @@ namespace HSZF_05_Practice.ConsoleClient
             }
         }
 
-        private static void RolesByActors(MovieDBContext context)
+        private static void RolesByActors(IRoleService roleService)
         {
             // Query #2
             Console.WriteLine("--- Query #2: Actors with their roles in movies up to role priority 5 --- ");
-            var actorsWithRoles = (from actor in context.Actors
-                                   join role in context.Roles
-                                     on actor.Id equals role.ActorId
-                                   join movie in context.Movies
-                                     on role.MovieId equals movie.Id
-                                   where role.Priority <= 5
-                                   orderby actor.Name
-                                   select new
-                                   {
-                                       actorId = actor.Id,
-                                       movieId = movie.Id,
-                                       actorName = actor.Name,
-                                       movieTitle = movie.Title,
-                                       roleName = role.Name,
-                                       rolePriority = role.Priority,
-                                   }).ToList();
+            var actorsWithRoles = roleService.GetRolesByActors();
 
             foreach (var actor in actorsWithRoles)
             {
-                Console.WriteLine("{0} | {1} | {2} | {3}", actor.actorName, actor.movieTitle, actor.roleName, actor.rolePriority);
+                Console.WriteLine("{0} | {1} | {2} | {3}", actor.ActorName, actor.MovieTitle, actor.RoleName, actor.Priority);
             }
+        }
 
+        private static void RolesByActorsWithEagerLoad(IRoleService roleService)
+        {
+            // Query #2
+            Console.WriteLine("--- Query #2: Actors with their roles in movies up to role priority 5 --- ");
             Console.WriteLine("\nWith navprops and eager load:");
 
-            var actorsWithRoles2 = (from role in context.Roles.Include(x => x.Actor).Include(x => x.Movie)
-                                    where role.Priority <= 5
-                                    orderby role.Actor.Name
-                                    select new
-                                    {
-                                        actorId = role.Actor.Id,
-                                        movieId = role.Movie.Id,
-                                        actorName = role.Actor.Name,
-                                        movieTitle = role.Movie.Title,
-                                        roleName = role.Name,
-                                        rolePriority = role.Priority,
-                                    }).ToList();
+            var actorsWithRoles2 = roleService.GetRolesByActorsWithEagerLoad();
 
             foreach (var actor in actorsWithRoles2)
             {
-                Console.WriteLine("{0} | {1} | {2} | {3}", actor.actorName, actor.movieTitle, actor.roleName, actor.rolePriority);
+                Console.WriteLine("{0} | {1} | {2} | {3}", actor.ActorName, actor.MovieTitle, actor.RoleName, actor.Priority);
             }
         }
 
@@ -131,37 +110,6 @@ namespace HSZF_05_Practice.ConsoleClient
             foreach (var movie in movieDetails)
             {
                 Console.WriteLine("[{0}] {1} (Director: {2}) - Rating: {3}; Income: {4}", movie.Release.Year, movie.Title, movie.DirectorName, movie.Rating, movie.Income);
-            }
-        }
-
-        private static void BasicDataListingWithLazyLoadingTest(MovieDBContext context)
-        {
-            Console.WriteLine("Directors: ");
-
-            foreach (var director in context.Directors)
-            {
-                Console.WriteLine($"{director.Name} and his/her movies: {String.Join(", ", director.Movies.Select(x => x.Title))}");
-            }
-
-            Console.WriteLine("\n\nActors:");
-
-            foreach (var actor in context.Actors)
-            {
-                Console.WriteLine($"{actor.Name} and his/her roles: {String.Join(", ", actor.Roles.Select(x => x.Name))}");
-            }
-
-            Console.WriteLine("\n\nMovies:");
-
-            foreach (var movie in context.Movies)
-            {
-                Console.WriteLine(movie.Title);
-            }
-
-            Console.WriteLine("\n\nRoles:");
-
-            foreach (var role in context.Roles)
-            {
-                Console.WriteLine($"{role.Name} on film '{role.Movie.Title}' for actor '{role.Actor.Name}'");
             }
         }
     }
