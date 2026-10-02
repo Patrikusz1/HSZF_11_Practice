@@ -1,4 +1,6 @@
 ﻿using HSZF_05_Practice.BusinessLogic.Interfaces;
+using HSZF_05_Practice.BusinessLogic.Models;
+using HSZF_05_Practice.DataAccess.Contexts;
 using HSZF_05_Practice.DataAccess.Interfaces;
 using HSZF_05_Practice.Shared.Entities;
 
@@ -7,10 +9,14 @@ namespace HSZF_05_Practice.BusinessLogic.Services
     public class MovieService : IMovieService
     {
         IMovieRepository movieRepository;
+        IRoleRepository roleRepository;
+        IDirectorRepository directorRepository;
 
-        public MovieService(IMovieRepository movieRepository)
+        public MovieService(IMovieRepository movieRepository, IRoleRepository roleRepository, IDirectorRepository directorRepository)
         {
             this.movieRepository = movieRepository;
+            this.roleRepository = roleRepository;
+            this.directorRepository = directorRepository;
         }
 
         public List<Movie> GetAll()
@@ -90,6 +96,60 @@ namespace HSZF_05_Practice.BusinessLogic.Services
             // TODO: check permission
 
             movieRepository.Delete(id); // now we can delete the movie without checking if it exists first, as the repository will handle that and throw an exception if it doesn't exist. This is just an example, in a real application we might want to check if the movie exists first and throw a more specific exception.
+        }
+
+        /// <summary>
+        /// Query 3: Get movies with role numbers over 14 roles, including director name and rating.
+        /// </summary>
+        /// <returns></returns>
+        public List<DetailedMovie> GetMoviesWithRoles()
+        {
+            var groupedRoles = roleRepository.GetAll().GroupBy(x => x.MovieId).Select(x => new
+            {
+                MovieId = x.Key,
+                RoleNumbers = x.Count(),
+            });
+
+            var moviesWithRoleNums = (from movie in movieRepository.GetAll()
+                                      join roles in groupedRoles
+                                         on movie.Id equals roles.MovieId
+                                      where roles.RoleNumbers >= 15
+                                      orderby roles.RoleNumbers descending
+                                      select new DetailedMovie()
+                                      {
+                                          Id = movie.Id,
+                                          Title = movie.Title,
+                                          DirectorName = movie.Director.Name, // Lazy loading!!!
+                                          RolesCount = roles.RoleNumbers,
+                                          Rating = movie.Rating,
+                                      }).ToList();
+
+            return moviesWithRoleNums; // Local variable, but we can return it directly too, but for debugging it's better to have a local variable
+        }
+
+        /// <summary>
+        /// Query 1: Get films with director data, ordered by release year and then by rating descending.
+        /// </summary>
+        /// <returns></returns>
+        public List<MovieWithDirector> GetFilmsWithDirectorData()
+        {
+            var movieDetails = from movie in movieRepository.GetAll()
+                               join director in directorRepository.GetAll()
+                                    on movie.DirectorId equals director.Id
+                               select new MovieWithDirector()
+                               {
+                                   Id = movie.Id,
+                                   Title = movie.Title,
+                                   Release = movie.Release,
+                                   DirectorId = director.Id,
+                                   DirectorName = director.Name,
+                                   Income = movie.Income,
+                                   Rating = movie.Rating,
+                               };
+
+            var orderedMovieDetails = movieDetails.OrderBy(x => x.Release).ThenByDescending(x => x.Rating).ToList();
+
+            return orderedMovieDetails;
         }
     }
 }

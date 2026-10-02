@@ -19,14 +19,15 @@ namespace HSZF_05_Practice.ConsoleClient
             var movieRepository = new MovieRepository(context);
 
             var personService = new PersonService(directorRepository, actorRepository, roleRepository);
+            var movieService = new MovieService(movieRepository, roleRepository, directorRepository);
 
             //BasicDataListingWithLazyLoadingTest(context);
 
-            //FilmsWithDirectorData(context);
+            FilmsWithDirectorData(movieService);
 
             //RolesByActors(context);
 
-            //MoviesWithRoles(context);
+            MoviesWithRoles(movieService);
 
             DirectorStat(personService);
 
@@ -61,32 +62,16 @@ namespace HSZF_05_Practice.ConsoleClient
             }
         }
 
-        private static void MoviesWithRoles(MovieDBContext context)
+        private static void MoviesWithRoles(IMovieService movieService)
         {
             // Query 3
             Console.WriteLine("---Query #3: Movies with role numbers over 14 roles  ---");
-            var groupedRoles = context.Roles.GroupBy(x => x.MovieId).Select(x => new
-            {
-                MovieId = x.Key,
-                RoleNumbers = x.Count(),
-            });
 
-            var moviesWithRoleNums = (from movie in context.Movies
-                                      join roles in groupedRoles
-                                         on movie.Id equals roles.MovieId
-                                      where roles.RoleNumbers >= 15
-                                      orderby roles.RoleNumbers descending
-                                      select new
-                                      {
-                                          MovieTitle = movie.Title,
-                                          DirectorName = movie.Director.Name, // Lazy loading!!!
-                                          RolesNumber = roles.RoleNumbers,
-                                          Rating = movie.Rating,
-                                      }).ToList();
+            var moviesWithRoleNums = movieService.GetMoviesWithRoles();
 
             foreach (var movie in moviesWithRoleNums)
             {
-                Console.WriteLine("{0} ({1}) Rating: {2} - Role numbers: {3}", movie.MovieTitle, movie.DirectorName, movie.Rating, movie.RolesNumber);
+                Console.WriteLine("{0} ({1}) Rating: {2} - Role numbers: {3}", movie.Title, movie.DirectorName, movie.Rating, movie.RolesCount);
             }
         }
 
@@ -137,25 +122,13 @@ namespace HSZF_05_Practice.ConsoleClient
             }
         }
 
-        private static void FilmsWithDirectorData(MovieDBContext context)
+        private static void FilmsWithDirectorData(IMovieService movieService)
         {
             // Query #1.
             Console.WriteLine("--- Query #1: Films with director data --- ");
-            var movieDetails = from movie in context.Movies
-                               join director in context.Directors
-                                    on movie.DirectorId equals director.Id
-                               select new
-                               {
-                                   Title = movie.Title,
-                                   movie.Release, // Not necessary the name definition
-                                   DirectorName = director.Name,
-                                   movie.Income,
-                                   movie.Rating,
-                               };
+            var movieDetails = movieService.GetFilmsWithDirectorData();
 
-            var orderedMovieDetails = movieDetails.OrderBy(x => x.Release).ThenByDescending(x => x.Rating).ToList();
-
-            foreach (var movie in orderedMovieDetails)
+            foreach (var movie in movieDetails)
             {
                 Console.WriteLine("[{0}] {1} (Director: {2}) - Rating: {3}; Income: {4}", movie.Release.Year, movie.Title, movie.DirectorName, movie.Rating, movie.Income);
             }
