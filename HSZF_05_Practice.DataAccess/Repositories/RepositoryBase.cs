@@ -5,7 +5,7 @@ namespace HSZF_05_Practice.DataAccess.Repositories
 {
     public abstract class RepositoryBase<TKey, TEntity> : IRepositoryBase<TKey, TEntity> where TEntity : class
     {
-        MovieDBContext context;
+        protected MovieDBContext context;
 
         protected RepositoryBase(MovieDBContext context)
         {

@@ -9,5 +9,10 @@ namespace HSZF_05_Practice.DataAccess.Repositories
         public DirectorRepository(MovieDBContext context) : base(context)
         {
         }
+
+        public bool Exists(int id)
+        {
+            return context.Directors.Any(x => x.Id == id);
+        }
     }
 }
