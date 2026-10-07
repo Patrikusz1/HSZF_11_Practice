@@ -169,11 +169,86 @@ namespace HSZF_06_Practice.Tests
 
             // Assert
             Assert.That(movieForUpdate.Id, Is.EqualTo(createdMovie.Id));
+            Assert.That(movieForUpdate.Title, Is.EqualTo(title ?? createdMovie.Title));
+            Assert.That(movieForUpdate.Release, Is.EqualTo(releaseYear != null ? new DateTime(releaseYear.Value, 1, 1) : createdMovie.Release));
+            Assert.That(movieForUpdate.Income, Is.EqualTo(income ?? createdMovie.Income));
+            Assert.That(movieForUpdate.Rating, Is.EqualTo(rating ?? createdMovie.Rating));
+            Assert.That(movieForUpdate.DirectorId, Is.EqualTo(directorId ?? createdMovie.DirectorId));
+
             movieRepository.Verify(m => m.Update(It.IsAny<Movie>()), Times.Once);
             movieRepository.Verify(m => m.GetById(createdMovie.Id), Times.Once);
             movieRepository.VerifyNoOtherCalls();
             roleRepository.VerifyNoOtherCalls();
             directorRepository.VerifyNoOtherCalls();
+        }
+
+        [TestCase("", null, null, null, null, "Movie title cannot be empty.")]
+        [TestCase("   ", null, null, null, null, "Movie title cannot be empty.")]
+        [TestCase("aasdf as fasf asf asf asf dasfd asdf asdf asdf asdf asdf asdf asdf asdf as fdasdf safd sad fsadf sa fdaasdf as fasf asf asf asf dasfd asdf asdf asdf asdf asdf asdf asdf asdf as fdasdf safd sad fsadf sa fdsdfgsgfdsgsdfgsdgertwertweertret123456789012345678901234567890", null, null, null, null, "Movie title cannot be longer than 256 characters.")]
+        [TestCase(null, null, null, null, null, "Movie title cannot be empty.")]
+        [TestCase("year fail", 200, null, null, null, "Movie release year must be greater than 1888.")]
+        [TestCase("income fail", null, -1, null, null, "Movie income must be between 0 and 10000.")]
+        [TestCase("income fail", null, 10001, null, null, "Movie income must be between 0 and 10000.")]
+        [TestCase("rating fail", null, null, -1, null, "Movie rating must be between 1 and 10.")]
+        [TestCase("rating fail", null, null, 13, null, "Movie rating must be between 1 and 10.")]
+        [TestCase("director fail", null, null, null, 0, "Director does not exist with id: 0.")]
+        public void UpdateWithExceptionTest(string? title, int? releaseYear, double? income, double? rating, int? directorId, string expectedErrorMessage)
+        {
+            // Arrange
+            // Simple model for create
+            Random random = new Random();
+
+            var createdMovie = new Movie
+            {
+                Id = random.Next(1, 1000),
+                Title = "Test title on create",
+                Release = DateTime.Now,
+                Income = random.Next(10001),
+                Rating = random.Next(1, 11),
+                DirectorId = 1
+            };
+
+            // Change if the parameters are not null, otherwise keep the original values
+            // note: if title is null and all other parameters are null we eant to change null
+            var movieForUpdate = new Movie
+            {
+                Id = createdMovie.Id,
+                Title = title != null || title == null && releaseYear == null && income == null && rating == null && directorId == null
+                    ? title
+                    : createdMovie.Title,
+                Release = releaseYear != null ? new DateTime(releaseYear.Value, 1, 1) : createdMovie.Release,
+                Income = income ?? createdMovie.Income,
+                Rating = rating ?? createdMovie.Rating,
+                DirectorId = directorId ?? createdMovie.DirectorId
+            };
+
+            // Imitate repo behaviour
+            var nextId = new Random().Next(1, 1000);
+            movieRepository.Setup(m => m.Update(It.IsAny<Movie>())).Returns<Movie>((x) => x);
+            movieRepository.Setup(m => m.GetById(createdMovie.Id)).Returns(createdMovie);
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(1, 18))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(1, 18))).Returns(true);
+
+            // Assert - Act
+            var exception = Assert.Throws<ArgumentException>(() => service.UpdateMovie(movieForUpdate));
+
+            Assert.That(exception.Message, Is.EqualTo(expectedErrorMessage));
+
+            // Assert
+            Assert.That(movieForUpdate.Id, Is.EqualTo(createdMovie.Id));
+            movieRepository.Verify(m => m.Update(It.IsAny<Movie>()), Times.Never);
+            movieRepository.Verify(m => m.GetById(createdMovie.Id), Times.Once);
+            movieRepository.VerifyNoOtherCalls();
+            roleRepository.VerifyNoOtherCalls();
+
+            if (title == "director fail")
+            {
+                directorRepository.Verify(x => x.Exists(movieForUpdate.DirectorId), Times.Once);
+            }
+            else
+            {
+                directorRepository.Verify(x => x.Exists(It.IsAny<int>()), Times.Never);
+            }
         }
     }
 }
