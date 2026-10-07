@@ -83,5 +83,51 @@ namespace HSZF_06_Practice.Tests
             roleRepository.VerifyNoOtherCalls();
             directorRepository.VerifyNoOtherCalls();
         }
+
+        [TestCase("", 2026, 0, 1, 2, "Movie title cannot be empty.")]
+        [TestCase("aasdf as fasf asf asf asf dasfd asdf asdf asdf asdf asdf asdf asdf asdf as fdasdf safd sad fsadf sa fdaasdf as fasf asf asf asf dasfd asdf asdf asdf asdf asdf asdf asdf asdf as fdasdf safd sad fsadf sa fdsdfgsgfdsgsdfgsdgertwertweertret123456789012345678901234567890", 2026, 10000, 10, 1, "Movie title cannot be longer than 256 characters.")]
+        [TestCase(null, 2026, 10000, 10, 1, "Movie title cannot be empty.")]
+        [TestCase(null, 2026, 10000, 10, 1, "Movie title cannot be empty.")]
+        [TestCase("year fail", 200, 0, 10, 1, "Movie release year must be greater than 1888.")]
+        [TestCase("income fail", 2026, -1, 10, 1, "Movie income must be between 0 and 10000.")]
+        [TestCase("income fail", 2026, 10001, 10, 1, "Movie income must be between 0 and 10000.")]
+        [TestCase("rating fail", 2026, 123, -1, 1, "Movie rating must be between 1 and 10.")]
+        [TestCase("rating fail", 2026, 123, 13, 1, "Movie rating must be between 1 and 10.")]
+        [TestCase("director fail", 2026, 123, 10, 0, "Director does not exist with id: 0.")]
+        public void CreateWithExceptionTest(string title, int releaseYear, double income, double rating, int directorId, string expectedErrorMessage)
+        {
+            // Arrange
+            // Simple model for create
+            var movieForCreate = new Movie
+            {
+                Title = title,
+                Release = new DateTime(releaseYear, 1, 1),
+                Income = income,
+                Rating = rating,
+                DirectorId = directorId
+            };
+            int movieIdBeforeCreate = movieForCreate.Id;
+
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(1, 18))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(1, 18))).Returns(true);
+
+            // Assert - Act
+            var exception = Assert.Throws<ArgumentException>(() => service.Create(movieForCreate));
+
+            Assert.That(exception.Message, Is.EqualTo(expectedErrorMessage));
+            Assert.That(movieForCreate.Id, Is.EqualTo(movieIdBeforeCreate));
+            movieRepository.Verify(m => m.Create(It.IsAny<Movie>()), Times.Never);
+            movieRepository.VerifyNoOtherCalls();
+            roleRepository.VerifyNoOtherCalls();
+
+            if (title == "director fail")
+            {
+                directorRepository.Verify(x => x.Exists(movieForCreate.DirectorId), Times.Once);
+            }
+            else
+            {
+                directorRepository.Verify(x => x.Exists(It.IsAny<int>()), Times.Never);
+            }
+        }
     }
 }
