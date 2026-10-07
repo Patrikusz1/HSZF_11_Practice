@@ -129,5 +129,51 @@ namespace HSZF_06_Practice.Tests
                 directorRepository.Verify(x => x.Exists(It.IsAny<int>()), Times.Never);
             }
         }
+
+        [TestCase("a", null, null, null, null)]
+        [TestCase(null, 2026, 1000, null, null)]
+        public void UpdateWithSuccessTest(string? title, int? releaseYear, double? income, double? rating, int? directorId)
+        {
+            // Arrange
+            // Simple model for create
+            Random random = new Random();
+
+            var createdMovie = new Movie
+            {
+                Id = random.Next(1, 1000),
+                Title = "Test title on create",
+                Release = DateTime.Now,
+                Income = random.Next(10001),
+                Rating = random.Next(1, 11),
+                DirectorId = 1
+            };
+
+            // Change if the parameters are not null, otherwise keep the original values
+            var movieForUpdate = new Movie
+            {
+                Id = createdMovie.Id,
+                Title = title ?? createdMovie.Title,
+                Release = releaseYear != null ? new DateTime(releaseYear.Value, 1, 1) : createdMovie.Release,
+                Income = income ?? createdMovie.Income,
+                Rating = rating ?? createdMovie.Rating,
+                DirectorId = directorId ?? createdMovie.DirectorId
+            };
+
+            // Imitate repo behaviour
+            var nextId = new Random().Next(1, 1000);
+            movieRepository.Setup(m => m.Update(It.IsAny<Movie>())).Returns<Movie>((x) => x);
+            movieRepository.Setup(m => m.GetById(createdMovie.Id)).Returns(createdMovie);
+
+            // Act
+            service.UpdateMovie(movieForUpdate); // This will call the repository's Update method
+
+            // Assert
+            Assert.That(movieForUpdate.Id, Is.EqualTo(createdMovie.Id));
+            movieRepository.Verify(m => m.Update(It.IsAny<Movie>()), Times.Once);
+            movieRepository.Verify(m => m.GetById(createdMovie.Id), Times.Once);
+            movieRepository.VerifyNoOtherCalls();
+            roleRepository.VerifyNoOtherCalls();
+            directorRepository.VerifyNoOtherCalls();
+        }
     }
 }
