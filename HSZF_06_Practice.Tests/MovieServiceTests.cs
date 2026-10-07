@@ -302,6 +302,31 @@ namespace HSZF_06_Practice.Tests
             }
         }
 
+        [TestCaseSource(nameof(ComplexDataMoviesWithRoles))]
+        public void GetMoviesWithRolesTest(List<Director> directors, List<Movie> movies, List<Role> roles, List<(Movie, int)> expectedResult)
+        {
+            // Arrange
+            directorRepository.Setup(x => x.GetAll()).Returns(directors.AsQueryable());
+            movieRepository.Setup(x => x.GetAll()).Returns(movies.AsQueryable());
+            roleRepository.Setup(x => x.GetAll()).Returns(roles.AsQueryable());
+
+            // Act
+            var result = service.GetMoviesWithRoles();
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Count, Is.EqualTo(expectedResult.Count));
+
+            foreach (var item in result)
+            {
+                var relatedExpectedMovie = expectedResult.SingleOrDefault(x => x.Item1.Id == item.Id);
+                Assert.That(relatedExpectedMovie, Is.Not.Null);
+                Assert.That(item.RolesCount, Is.EqualTo(relatedExpectedMovie.Item2));
+                Assert.That(item.DirectorName, Is.Not.Null); // Lazy load will fail if we did not load directly by hand the data in test data
+            }
+        }
+
+
         public static TestCaseData[] ComplexDataForFilmsWithDirector()
         {
             return [
@@ -318,6 +343,58 @@ namespace HSZF_06_Practice.Tests
                     new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4),
                     new Movie(3, "Movie3", 102, 1, new DateTime(2026, 1, 4), 5),
                     new Movie(4, "Movie4", 103, 2, new DateTime(2026, 1, 5), 6),
+                }),
+            ];
+        }
+
+        public static TestCaseData[] ComplexDataMoviesWithRoles()
+        {
+            var directors = new List<Director>()
+                {
+                    new Director(1, "Bob"),
+                    new Director(2, "Robert"),
+                    new Director(3, "Dave"),
+                };
+
+            var movies = new List<Movie>()
+                {
+                    new Movie(1, "Movie1", 100, 1, new DateTime(2026, 1, 2), 3),
+                    new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4),
+                    new Movie(3, "Movie3", 102, 1, new DateTime(2026, 1, 4), 5),
+                    new Movie(4, "Movie4", 103, 2, new DateTime(2026, 1, 5), 6),
+                };
+
+            // For LazyLoading/EagerLoading imitation
+            movies[0].Director = directors[0];
+            movies[1].Director = directors[0];
+            movies[2].Director = directors[0];
+            movies[3].Director = directors[1];
+
+            return [
+                new TestCaseData(new List<Director>(), new List<Movie>(), new List<Role>(), new List<(Movie, int)>()), // EmptyDb
+                new TestCaseData(directors, movies,
+                new List<Role>()
+                {
+                    new Role(1, 1, 1, 3, "Albert the magician"),
+                    new Role(2, 1, 2, 2, "Didi the dragon"),
+                    new Role(3, 2, 3, 1, "Mr. Smith1"),
+                    new Role(4, 2, 3, 1, "Mr. Smith2"),
+                    new Role(5, 2, 3, 1, "Mr. Smith3"),
+                    new Role(6, 2, 3, 1, "Mr. Smith4"),
+                    new Role(7, 2, 3, 1, "Mr. Smith5"),
+                    new Role(8, 2, 3, 1, "Mr. Smith6"),
+                    new Role(9, 2, 3, 1, "Mr. Smith7"),
+                    new Role(10, 2, 3, 1, "Mr. Smith8"),
+                    new Role(11, 2, 3, 1, "Mr. Smith9"),
+                    new Role(12, 2, 4, 1, "Neo"),
+                    new Role(13, 2, 5, 1, "Trinity"),
+                    new Role(14, 2, 6, 1, "Morpheus"),
+                    new Role(15, 2, 7, 5, "Second pilot"),
+                    new Role(16, 2, 8, 5, "Third pilot"),
+                    new Role(17, 2, 9, 5, "Fourth pilot"),
+                }, new List<(Movie, int)>() // The expected result
+                {
+                    (new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4), 15),
                 }),
             ];
         }
