@@ -9,6 +9,22 @@ namespace HSZF_06_Practice.Tests
     [TestFixture]
     public class MovieServiceTests
     {
+        Mock<IMovieRepository> movieRepository;
+        Mock<IRoleRepository> roleRepository;
+        Mock<IDirectorRepository> directorRepository;
+
+        MovieService service;
+
+        [SetUp]
+        public void Init()
+        {
+            // This method can be used to set up any common test data or configurations before each test runs.
+            movieRepository = new Mock<IMovieRepository>();
+            roleRepository = new Mock<IRoleRepository>();
+            directorRepository = new Mock<IDirectorRepository>();
+            service = new MovieService(movieRepository.Object, roleRepository.Object, directorRepository.Object);
+        }
+
         [Test]
         public void GetAllTest()
         {
@@ -19,14 +35,7 @@ namespace HSZF_06_Practice.Tests
                 new Movie { Id = 2, Title = "Movie 2", Income = 2000000, Rating = 7.5, Release = new DateTime(2021, 1, 1), DirectorId = 2 }
             };
 
-            var movieRepository = new Mock<IMovieRepository>();
             movieRepository.Setup(m => m.GetAll()).Returns(expectedMovies.AsQueryable());
-
-            // Actually not used in this test, but we need to provide them to the constructor
-            var roleRepository = new Mock<IRoleRepository>();
-            var directorRepository = new Mock<IDirectorRepository>();
-
-            var service = new MovieService(movieRepository.Object, roleRepository.Object, directorRepository.Object);
 
             // Act
             var result = service.GetAll();
@@ -45,11 +54,6 @@ namespace HSZF_06_Practice.Tests
         public void CreateWithSuccessTest(string title, int releaseYear, double income, double rating, int directorId)
         {
             // Arrange
-            var movieRepository = new Mock<IMovieRepository>();
-            var roleRepository = new Mock<IRoleRepository>();
-            var directorRepository = new Mock<IDirectorRepository>();
-            var service = new MovieService(movieRepository.Object, roleRepository.Object, directorRepository.Object);
-
             // Simple model for create
             var movieForCreate = new Movie
             {
