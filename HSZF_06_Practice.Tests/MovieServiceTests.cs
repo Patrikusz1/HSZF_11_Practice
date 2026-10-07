@@ -72,6 +72,8 @@ namespace HSZF_06_Practice.Tests
                 movieForCreate.Id = nextId;
                 return movieForCreate;
             });
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(GetTheoreticalDirectorIds()))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(GetTheoreticalDirectorIds()))).Returns(true);
 
             // Act
             service.Create(movieForCreate); // This will call the repository's Create method, which will set the Id of movieForCreate
@@ -81,7 +83,13 @@ namespace HSZF_06_Practice.Tests
             movieRepository.Verify(m => m.Create(It.IsAny<Movie>()), Times.Once);
             movieRepository.VerifyNoOtherCalls();
             roleRepository.VerifyNoOtherCalls();
+            directorRepository.Verify(x => x.Exists(movieForCreate.DirectorId), Times.Once);
             directorRepository.VerifyNoOtherCalls();
+        }
+
+        private IEnumerable<int> GetTheoreticalDirectorIds()
+        {
+            return Enumerable.Range(1, 18);
         }
 
         [TestCase("", 2026, 0, 1, 2, "Movie title cannot be empty.")]
@@ -108,8 +116,8 @@ namespace HSZF_06_Practice.Tests
             };
             int movieIdBeforeCreate = movieForCreate.Id;
 
-            directorRepository.Setup(x => x.Exists(It.IsNotIn(1, 18))).Returns(false);
-            directorRepository.Setup(x => x.Exists(It.IsIn(1, 18))).Returns(true);
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(GetTheoreticalDirectorIds()))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(GetTheoreticalDirectorIds()))).Returns(true);
 
             // Assert - Act
             var exception = Assert.Throws<ArgumentException>(() => service.Create(movieForCreate));
@@ -163,6 +171,8 @@ namespace HSZF_06_Practice.Tests
             var nextId = new Random().Next(1, 1000);
             movieRepository.Setup(m => m.Update(It.IsAny<Movie>())).Returns<Movie>((x) => x);
             movieRepository.Setup(m => m.GetById(createdMovie.Id)).Returns(createdMovie);
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(GetTheoreticalDirectorIds()))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(GetTheoreticalDirectorIds()))).Returns(true);
 
             // Act
             service.UpdateMovie(movieForUpdate); // This will call the repository's Update method
@@ -179,6 +189,7 @@ namespace HSZF_06_Practice.Tests
             movieRepository.Verify(m => m.GetById(createdMovie.Id), Times.Once);
             movieRepository.VerifyNoOtherCalls();
             roleRepository.VerifyNoOtherCalls();
+            directorRepository.Verify(x => x.Exists(movieForUpdate.DirectorId), Times.Once);
             directorRepository.VerifyNoOtherCalls();
         }
 
@@ -226,8 +237,8 @@ namespace HSZF_06_Practice.Tests
             var nextId = new Random().Next(1, 1000);
             movieRepository.Setup(m => m.Update(It.IsAny<Movie>())).Returns<Movie>((x) => x);
             movieRepository.Setup(m => m.GetById(createdMovie.Id)).Returns(createdMovie);
-            directorRepository.Setup(x => x.Exists(It.IsNotIn(1, 18))).Returns(false);
-            directorRepository.Setup(x => x.Exists(It.IsIn(1, 18))).Returns(true);
+            directorRepository.Setup(x => x.Exists(It.IsNotIn(GetTheoreticalDirectorIds()))).Returns(false);
+            directorRepository.Setup(x => x.Exists(It.IsIn(GetTheoreticalDirectorIds()))).Returns(true);
 
             // Assert - Act
             var exception = Assert.Throws<ArgumentException>(() => service.UpdateMovie(movieForUpdate));
@@ -247,7 +258,7 @@ namespace HSZF_06_Practice.Tests
             }
             else
             {
-                directorRepository.Verify(x => x.Exists(It.IsAny<int>()), Times.Never);
+                directorRepository.Verify(x => x.Exists(movieForUpdate.DirectorId), Times.Never);
             }
         }
 
