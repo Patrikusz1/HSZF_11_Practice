@@ -38,6 +38,16 @@ namespace HSZF_06_Practice.BusinessLogic.Services
             // TODO: check permission
 
             // Validate data
+            Validate(movie);
+
+            var result = movieRepository.Create(movie);
+            movie.Id = result.Id; // Update the Movie object with the generated ID
+
+            // TODO: log the creation
+        }
+
+        private void Validate(Movie movie)
+        {
             if (string.IsNullOrWhiteSpace(movie.Title))
             {
                 throw new ArgumentException("Movie title cannot be empty."); // Or collect into a result object
@@ -68,11 +78,6 @@ namespace HSZF_06_Practice.BusinessLogic.Services
             {
                 throw new ArgumentException($"Director does not exist with id: {movie.DirectorId}.");
             }
-
-            var result = movieRepository.Create(movie);
-            movie.Id = result.Id; // Update the Movie object with the generated ID
-
-            // TODO: log the creation
         }
 
         public void UpdateMovie(Movie movie)
@@ -94,17 +99,8 @@ namespace HSZF_06_Practice.BusinessLogic.Services
             existingMovie.Release = movie.Release;
             existingMovie.DirectorId = movie.DirectorId; // We can restrict this if we don't want to allow changing the director
 
-            // TODO: validate Movie data
-            if (string.IsNullOrWhiteSpace(existingMovie.Title))
-            {
-                throw new ArgumentException("Movie name cannot be empty."); // Or collect into a result object
-            }
-
-            // Note: this range is came from the Range attribute in the Movie class, but we can also validate it here
-            if (movie.Income < 0 || movie.Income > 1000000)
-            {
-                throw new ArgumentException("Movie income must be between 0 and 1,000,000.");
-            }
+            // Validate data
+            Validate(existingMovie);
 
             var result = movieRepository.Update(existingMovie);
 
