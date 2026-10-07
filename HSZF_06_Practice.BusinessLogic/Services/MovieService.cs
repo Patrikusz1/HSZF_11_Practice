@@ -37,16 +37,36 @@ namespace HSZF_06_Practice.BusinessLogic.Services
         {
             // TODO: check permission
 
-            // TODO: validate data
-            if (string.IsNullOrWhiteSpace(movie.Title)) // TODO: check length too
+            // Validate data
+            if (string.IsNullOrWhiteSpace(movie.Title))
             {
                 throw new ArgumentException("Movie title cannot be empty."); // Or collect into a result object
             }
 
-            // Note: this range is came from the Range attribute in the Movie class, but we can also validate it here
-            if (movie.Income < 0 || movie.Income > 1000000)
+            if (movie.Title.Length > 256)
             {
-                throw new ArgumentException("Movie income must be between 0 and 1,000,000.");
+                throw new ArgumentException("Movie title cannot be longer than 256 characters.");
+            }
+
+            // Note: this range is came from the Range attribute in the Movie class, but we can also validate it here
+            if (movie.Income < 0 || movie.Income > 10000)
+            {
+                throw new ArgumentException("Movie income must be between 0 and 10000.");
+            }
+
+            if (movie.Rating < 1 || movie.Rating > 10)
+            {
+                throw new ArgumentException("Movie rating must be between 1 and 10.");
+            }
+
+            if (movie.Release.Year < 1888)
+            {
+                throw new ArgumentException("Movie release year must be greater than 1888.");
+            }
+
+            if (!directorRepository.Exists(movie.DirectorId))
+            {
+                throw new ArgumentException($"Director does not exist with id: {movie.DirectorId}.");
             }
 
             var result = movieRepository.Create(movie);
