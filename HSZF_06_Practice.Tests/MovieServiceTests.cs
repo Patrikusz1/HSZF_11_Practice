@@ -269,5 +269,46 @@ namespace HSZF_06_Practice.Tests
             roleRepository.VerifyNoOtherCalls();
             directorRepository.VerifyNoOtherCalls();
         }
+
+        [TestCaseSource(nameof(ComplexDataForFilmsWithDirector))]
+        public void GetFilmsWithDirectorDataTest(List<Director> directors, List<Movie> movies)
+        {
+            // Arrange
+            directorRepository.Setup(x => x.GetAll()).Returns(directors.AsQueryable());
+            movieRepository.Setup(x => x.GetAll()).Returns(movies.AsQueryable());
+
+            // Act
+            var result = service.GetFilmsWithDirectorData();
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Count, Is.EqualTo(movies.Count));
+
+            foreach (var item in result)
+            {
+                Assert.That(movies.Any(x => x.Title == item.Title));
+                Assert.That(item.DirectorName, Is.Not.Null);
+            }
+        }
+
+        public static TestCaseData[] ComplexDataForFilmsWithDirector()
+        {
+            return [
+                new TestCaseData(new List<Director>(), new List<Movie>()), // EmptyDb
+                new TestCaseData(new List<Director>()
+                {
+                    new Director(1, "Bob"),
+                    new Director(2, "Robert"),
+                    new Director(3, "Dave"),
+                },
+                new List<Movie>()
+                {
+                    new Movie(1, "Movie1", 100, 1, new DateTime(2026, 1, 2), 3),
+                    new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4),
+                    new Movie(3, "Movie3", 102, 1, new DateTime(2026, 1, 4), 5),
+                    new Movie(4, "Movie4", 103, 2, new DateTime(2026, 1, 5), 6),
+                }),
+            ];
+        }
     }
 }
