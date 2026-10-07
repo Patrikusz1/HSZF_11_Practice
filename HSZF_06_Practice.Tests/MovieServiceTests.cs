@@ -250,5 +250,24 @@ namespace HSZF_06_Practice.Tests
                 directorRepository.Verify(x => x.Exists(It.IsAny<int>()), Times.Never);
             }
         }
+
+        [Test]
+        public void DeleteTest()
+        {
+            // Arrange
+            var movieIdToDelete = 1;
+            // Possible setup for the repository to ensure the movie exists before deletion
+            // Possible setup for insert related roles in the DB
+
+            // Act
+            service.Delete(movieIdToDelete);
+
+            // Assert
+            // Possible asserts comes here even has any related role in the DB
+            movieRepository.Verify(m => m.Delete(movieIdToDelete), Times.Once);
+            movieRepository.VerifyNoOtherCalls();
+            roleRepository.VerifyNoOtherCalls();
+            directorRepository.VerifyNoOtherCalls();
+        }
     }
 }
