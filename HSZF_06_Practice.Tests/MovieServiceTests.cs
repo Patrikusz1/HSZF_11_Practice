@@ -1,4 +1,5 @@
-﻿using HSZF_06_Practice.BusinessLogic.Services;
+﻿using HSZF_06_Practice.BusinessLogic.Models;
+using HSZF_06_Practice.BusinessLogic.Services;
 using HSZF_06_Practice.DataAccess.Interfaces;
 using HSZF_06_Practice.Shared.Entities;
 using Moq;
@@ -302,6 +303,28 @@ namespace HSZF_06_Practice.Tests
             }
         }
 
+        [TestCaseSource(nameof(ComplexDataForFilmsWithDirectorFilteredTest))]
+        public void GetFilmsWithDirectorDataFilteredValueTest(List<Director> directors, List<Movie> movies, Predicate<MovieWithDirector> filter, List<MovieWithDirector> expextedResult)
+        {
+            // Arrange
+            directorRepository.Setup(x => x.GetAll()).Returns(directors.AsQueryable());
+            movieRepository.Setup(x => x.GetAll()).Returns(movies.AsQueryable());
+
+            // Act
+            var result = service.GetFilmsWithDirectorData(filter);
+
+            // Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Count, Is.EqualTo(expextedResult.Count));
+
+            foreach (var item in result)
+            {
+                Assert.That(expextedResult.Any(x => x.Title == item.Title));
+                Assert.That(item.DirectorName, Is.Not.Null);
+                Assert.That(filter(item), Is.True);
+            }
+        }
+
         [TestCaseSource(nameof(ComplexDataMoviesWithRoles))]
         public void GetMoviesWithRolesTest(List<Director> directors, List<Movie> movies, List<Role> roles, List<(Movie, int)> expectedResult)
         {
@@ -326,7 +349,6 @@ namespace HSZF_06_Practice.Tests
             }
         }
 
-
         public static TestCaseData[] ComplexDataForFilmsWithDirector()
         {
             return [
@@ -343,6 +365,52 @@ namespace HSZF_06_Practice.Tests
                     new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4),
                     new Movie(3, "Movie3", 102, 1, new DateTime(2026, 1, 4), 5),
                     new Movie(4, "Movie4", 103, 2, new DateTime(2026, 1, 5), 6),
+                })
+            ];
+        }
+
+        public static TestCaseData[] ComplexDataForFilmsWithDirectorFilteredTest()
+        {
+            Predicate<MovieWithDirector> predicate = (MovieWithDirector m) => m.Income >= 102;
+
+            return [
+                new TestCaseData(new List<Director>(), new List<Movie>(), predicate, new List<MovieWithDirector>()), // EmptyDb
+                new TestCaseData(new List<Director>()
+                {
+                    new Director(1, "Bob"),
+                    new Director(2, "Robert"),
+                    new Director(3, "Dave"),
+                },
+                new List<Movie>()
+                {
+                    new Movie(1, "Movie1", 100, 1, new DateTime(2026, 1, 2), 3),
+                    new Movie(2, "Movie2", 101, 1, new DateTime(2026, 1, 3), 4),
+                    new Movie(3, "Movie3", 102, 1, new DateTime(2026, 1, 4), 5),
+                    new Movie(4, "Movie4", 103, 2, new DateTime(2026, 1, 5), 6),
+                },
+                predicate,
+                new List<MovieWithDirector>()
+                {
+                    new MovieWithDirector()
+                    {
+                        Id = 3,
+                        Title = "Movie3",
+                        Income = 102,
+                        DirectorId = 1,
+                        Release = new DateTime(2026, 1, 4),
+                        Rating = 5,
+                        DirectorName = "Bob"
+                    },
+                    new MovieWithDirector()
+                    {
+                        Id = 4,
+                        Title = "Movie4",
+                        Income = 103,
+                        DirectorId = 2,
+                        Release = new DateTime(2026, 1, 5),
+                        Rating = 6,
+                        DirectorName = "Dave"
+                    },
                 }),
             ];
         }

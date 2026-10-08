@@ -1,4 +1,5 @@
-﻿using HSZF_06_Practice.BusinessLogic.Interfaces;
+﻿using HSZF_06_Practice.BusinessLogic.Extensions;
+using HSZF_06_Practice.BusinessLogic.Interfaces;
 using HSZF_06_Practice.BusinessLogic.Models;
 using HSZF_06_Practice.DataAccess.Contexts;
 using HSZF_06_Practice.DataAccess.Interfaces;
@@ -166,6 +167,15 @@ namespace HSZF_06_Practice.BusinessLogic.Services
             var orderedMovieDetails = movieDetails.OrderBy(x => x.Release).ThenByDescending(x => x.Rating).ToList();
 
             return orderedMovieDetails;
+        }
+
+        /// <summary>
+        /// Query 1: Get films with director data, ordered by release year and then by rating descending where it can be filtered by given <paramref name="filter"/> param.
+        /// </summary>
+        /// <returns></returns>
+        public List<MovieWithDirector> GetFilmsWithDirectorData(Predicate<MovieWithDirector> filter)
+        {
+            return GetFilmsWithDirectorData().CustomFilterBy(filter).ToList();
         }
     }
 }
