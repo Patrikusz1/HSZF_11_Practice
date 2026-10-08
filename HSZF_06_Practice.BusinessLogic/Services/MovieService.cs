@@ -150,6 +150,20 @@ namespace HSZF_06_Practice.BusinessLogic.Services
         /// <returns></returns>
         public List<MovieWithDirector> GetFilmsWithDirectorData()
         {
+            return GetFilmsWithDirectorDataInternal().ToList();
+        }
+
+        /// <summary>
+        /// Query 1: Get films with director data, ordered by release year and then by rating descending where it can be filtered by given <paramref name="filter"/> param.
+        /// </summary>
+        /// <returns></returns>
+        public List<MovieWithDirector> GetFilmsWithDirectorData(Predicate<MovieWithDirector> filter)
+        {
+            return GetFilmsWithDirectorDataInternal().CustomFilterBy(filter).ToList();
+        }
+
+        private IOrderedQueryable<MovieWithDirector> GetFilmsWithDirectorDataInternal()
+        {
             var movieDetails = from movie in movieRepository.GetAll()
                                join director in directorRepository.GetAll()
                                     on movie.DirectorId equals director.Id
@@ -164,18 +178,9 @@ namespace HSZF_06_Practice.BusinessLogic.Services
                                    Rating = movie.Rating,
                                };
 
-            var orderedMovieDetails = movieDetails.OrderBy(x => x.Release).ThenByDescending(x => x.Rating).ToList();
+            var orderedMovieDetails = movieDetails.OrderBy(x => x.Release).ThenByDescending(x => x.Rating);
 
             return orderedMovieDetails;
-        }
-
-        /// <summary>
-        /// Query 1: Get films with director data, ordered by release year and then by rating descending where it can be filtered by given <paramref name="filter"/> param.
-        /// </summary>
-        /// <returns></returns>
-        public List<MovieWithDirector> GetFilmsWithDirectorData(Predicate<MovieWithDirector> filter)
-        {
-            return GetFilmsWithDirectorData().CustomFilterBy(filter).ToList();
         }
     }
 }

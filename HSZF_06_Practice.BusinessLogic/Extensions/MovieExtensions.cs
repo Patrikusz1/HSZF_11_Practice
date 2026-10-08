@@ -8,5 +8,10 @@ namespace HSZF_06_Practice.BusinessLogic.Extensions
         {
             return collection.Where(x => predicate(x));
         }
+
+        public static IQueryable<MovieWithDirector> CustomFilterBy(this IQueryable<MovieWithDirector> collection, Predicate<MovieWithDirector> predicate)
+        {
+            return collection.Where(x => predicate(x));
+        }
     }
 }
