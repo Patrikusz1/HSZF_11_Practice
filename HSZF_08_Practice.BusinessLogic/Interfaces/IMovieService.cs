@@ -27,5 +27,6 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
         /// <returns></returns>
         List<DetailedMovie> GetMoviesWithRoles();
         List<MovieListingDTO> GetAllForListing();
+        MovieCommonDataDTO? GetCommonDataById(int id);
     }
 }

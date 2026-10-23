@@ -47,6 +47,14 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return movieRepository.GetById(id);
         }
 
+        public MovieCommonDataDTO? GetCommonDataById(int id)
+        {
+            // TODO: check permission
+            var entity = movieRepository.GetById(id);
+
+            return new MovieCommonDataDTO(entity.Id, entity.Title, entity.Income, entity.Rating, entity.Release, entity.DirectorId);
+        }
+
         public void Create(Movie movie)
         {
             // TODO: check permission

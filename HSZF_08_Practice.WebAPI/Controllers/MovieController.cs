@@ -27,9 +27,9 @@ namespace HSZF_08_Practice.WebAPI.Controllers
 
         // GET /<MovieController>/5
         [HttpGet("{id}")]
-        public Movie Get(int id)
+        public MovieCommonDataDTO? Get(int id)
         {
-            return movieService.GetById(id);
+            return movieService.GetCommonDataById(id);
         }
 
         // POST /<MovieController>
