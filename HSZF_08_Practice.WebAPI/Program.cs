@@ -1,3 +1,4 @@
+using HSZF_08_Practice.WebAPI.Infrastructure;
 
 namespace HSZF_08_Practice.WebAPI
 {
@@ -12,8 +13,9 @@ namespace HSZF_08_Practice.WebAPI
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-
             builder.Services.AddSwaggerGen();
+
+            builder.Services.RegisterCustomServices();
 
             var app = builder.Build();
 
