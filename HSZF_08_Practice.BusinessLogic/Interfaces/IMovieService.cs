@@ -6,11 +6,11 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
 {
     public interface IMovieService
     {
-        void Create(Movie movie);
+        void Create(MovieEditDTO movie);
         void Delete(int id);
         List<Movie> GetAll();
         Movie? GetById(int id);
-        void UpdateMovie(Movie movie);
+        void UpdateMovie(MovieEditDTO movie);
         /// <summary>
         /// Query 1: Get films with director data, ordered by release year and then by rating descending.
         /// </summary>

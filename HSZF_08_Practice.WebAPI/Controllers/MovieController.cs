@@ -1,6 +1,5 @@
 ﻿using HSZF_08_Practice.BusinessLogic.Interfaces;
 using HSZF_08_Practice.Shared.DTOs;
-using HSZF_08_Practice.Shared.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -34,14 +33,14 @@ namespace HSZF_08_Practice.WebAPI.Controllers
 
         // POST /<MovieController>
         [HttpPost]
-        public void Post([FromBody] Movie movie)
+        public void Post([FromBody] MovieEditDTO movie)
         {
             movieService.Create(movie);
         }
 
         // PUT /<MovieController>
         [HttpPut]
-        public void Put([FromBody] Movie movie)
+        public void Put([FromBody] MovieEditDTO movie)
         {
             movieService.UpdateMovie(movie);
         }

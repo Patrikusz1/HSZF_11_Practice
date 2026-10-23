@@ -55,15 +55,24 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return new MovieCommonDataDTO(entity.Id, entity.Title, entity.Income, entity.Rating, entity.Release, entity.DirectorId);
         }
 
-        public void Create(Movie movie)
+        public void Create(MovieEditDTO movie)
         {
             // TODO: check permission
 
-            // Validate data
-            Validate(movie);
+            var movieForCreate = new Movie()
+            {
+                Income = movie.Income,
+                Rating = movie.Rating,
+                DirectorId = movie.DirectorId,
+                Release = movie.Release,
+                Title = movie.Title,
+            };
 
-            var result = movieRepository.Create(movie);
-            movie.Id = result.Id; // Update the Movie object with the generated ID
+            // Validate data
+            Validate(movieForCreate);
+
+            var result = movieRepository.Create(movieForCreate);
+            movie.Id = result.Id; // Update the MovieDTO object with the generated ID
 
             // TODO: log the creation
         }
@@ -102,7 +111,7 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             }
         }
 
-        public void UpdateMovie(Movie movie)
+        public void UpdateMovie(MovieEditDTO movie)
         {
             // TODO: check permission
 
