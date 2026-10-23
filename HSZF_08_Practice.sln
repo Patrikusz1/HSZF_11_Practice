@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HSZF_08_Practice.Shared", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HSZF_08_Practice.Tests", "HSZF_08_Practice.Tests\HSZF_08_Practice.Tests.csproj", "{52237AEB-9A87-4715-BA94-D58BF9B47C0D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HSZF_08_Practice.WebAPI", "HSZF_08_Practice.WebAPI\HSZF_08_Practice.WebAPI.csproj", "{DCE21C4D-E1CC-42D5-B32D-5E9759A71A96}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{52237AEB-9A87-4715-BA94-D58BF9B47C0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{52237AEB-9A87-4715-BA94-D58BF9B47C0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{52237AEB-9A87-4715-BA94-D58BF9B47C0D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCE21C4D-E1CC-42D5-B32D-5E9759A71A96}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCE21C4D-E1CC-42D5-B32D-5E9759A71A96}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCE21C4D-E1CC-42D5-B32D-5E9759A71A96}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCE21C4D-E1CC-42D5-B32D-5E9759A71A96}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
