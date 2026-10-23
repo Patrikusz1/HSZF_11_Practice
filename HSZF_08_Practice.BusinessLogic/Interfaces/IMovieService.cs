@@ -1,4 +1,5 @@
 ﻿using HSZF_08_Practice.BusinessLogic.Models;
+using HSZF_08_Practice.Shared.DTOs;
 using HSZF_08_Practice.Shared.Entities;
 
 namespace HSZF_08_Practice.BusinessLogic.Interfaces
@@ -25,5 +26,6 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
         /// </summary>
         /// <returns></returns>
         List<DetailedMovie> GetMoviesWithRoles();
+        List<MovieListingDTO> GetAllForListing();
     }
 }

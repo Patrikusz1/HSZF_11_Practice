@@ -3,6 +3,7 @@ using HSZF_08_Practice.BusinessLogic.Interfaces;
 using HSZF_08_Practice.BusinessLogic.Models;
 using HSZF_08_Practice.DataAccess.Contexts;
 using HSZF_08_Practice.DataAccess.Interfaces;
+using HSZF_08_Practice.Shared.DTOs;
 using HSZF_08_Practice.Shared.Entities;
 
 namespace HSZF_08_Practice.BusinessLogic.Services
@@ -25,6 +26,18 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             // TODO: check permission
 
             return movieRepository.GetAll().ToList();
+        }
+
+        public List<MovieListingDTO> GetAllForListing()
+        {
+            // TODO: check permission
+
+            return movieRepository.GetAll()
+                   .Join(directorRepository.GetAll(),
+                      x => x.DirectorId,
+                      x => x.Id,
+                      (m, d) => new MovieListingDTO(m.Id, m.Title, m.Income, m.Rating, m.Release, m.DirectorId, d.Name)) // The ctor based projection can fail on real DB usage
+                   .ToList();
         }
 
         public Movie? GetById(int id)

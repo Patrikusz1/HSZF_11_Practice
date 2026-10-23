@@ -1,4 +1,5 @@
 ﻿using HSZF_08_Practice.BusinessLogic.Interfaces;
+using HSZF_08_Practice.Shared.DTOs;
 using HSZF_08_Practice.Shared.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,9 +20,9 @@ namespace HSZF_08_Practice.WebAPI.Controllers
 
         // GET: /<MovieController>
         [HttpGet]
-        public IEnumerable<Movie> Get()
+        public IEnumerable<MovieListingDTO> Get()
         {
-            return movieService.GetAll();
+            return movieService.GetAllForListing();
         }
 
         // GET /<MovieController>/5
