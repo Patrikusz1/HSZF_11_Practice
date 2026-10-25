@@ -34,9 +34,10 @@ namespace HSZF_08_Practice.WebAPI.Controllers
 
         // POST /<MovieController>/Create
         [HttpPost]
-        public void Create([FromBody] MovieEditDTO movie)
+        public void Create([FromBody] MovieCreateDTO movie)
         {
-            movieService.Create(movie);
+            var model = MovieEditDTO.CreateFrom(movie);
+            movieService.Create(model);
         }
 
         // PUT /<MovieController>/Update
