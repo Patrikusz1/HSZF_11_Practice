@@ -38,7 +38,7 @@ namespace HSZF_08_Practice.WebAPI
             //app.UseExceptionHandler(x => x.Run(async ctx =>
             //{
             //    var exception = ctx.Features.Get<IExceptionHandlerPathFeature>().Error;
-            //    var response = new { Error = exception };
+            //    var response = new { Error = exception.Message }; // The whole exception cannot be passed here
             //    await ctx.Response.WriteAsJsonAsync(response);
             //}));
             app.UseExceptionHandler();
