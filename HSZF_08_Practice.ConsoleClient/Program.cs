@@ -3,6 +3,7 @@ using HSZF_08_Practice.BusinessLogic.Interfaces;
 using HSZF_08_Practice.BusinessLogic.Services;
 using HSZF_08_Practice.DataAccess.Contexts;
 using HSZF_08_Practice.DataAccess.Repositories;
+using HSZF_08_Practice.Shared.DTOs.Director;
 using HSZF_08_Practice.Shared.Entities;
 
 namespace HSZF_08_Practice.ConsoleClient
@@ -95,7 +96,7 @@ namespace HSZF_08_Practice.ConsoleClient
                 Console.Write("Enter director name: ");
                 var name = Console.ReadLine();
 
-                var director = new Director
+                var director = new DirectorEditDTO
                 {
                     Name = name
                 };
@@ -121,9 +122,13 @@ namespace HSZF_08_Practice.ConsoleClient
                 Console.Write($"Enter new name for director (current: {existingDirector.Name}): ");
                 var newName = Console.ReadLine();
 
-                existingDirector.Name = newName;
+                var model = new DirectorEditDTO()
+                {
+                    Id = existingDirector.Id,
+                    Name = newName
+                };
 
-                personService.UpdateDirector(existingDirector);
+                personService.UpdateDirector(model);
 
                 Console.WriteLine("Director updated successfully.");
 
