@@ -1,6 +1,6 @@
 ﻿namespace HSZF_08_Practice.BusinessLogic.Models
 {
-    public class DetailedMovie
+    public class DetailedMovieDTO
     {
         public int Id { get; set; }
         public string Title { get; set; }

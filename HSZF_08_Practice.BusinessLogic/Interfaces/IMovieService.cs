@@ -25,7 +25,7 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
         /// Query 3: Get movies with role numbers over 14 roles, including director name and rating.
         /// </summary>
         /// <returns></returns>
-        List<DetailedMovie> GetMoviesWithRoles();
+        List<DetailedMovieDTO> GetMoviesWithRoles();
         List<MovieListingDTO> GetAllForListing();
         MovieCommonDataDTO? GetCommonDataById(int id);
     }

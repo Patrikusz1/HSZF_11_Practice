@@ -1,4 +1,5 @@
 ﻿using HSZF_08_Practice.BusinessLogic.Interfaces;
+using HSZF_08_Practice.BusinessLogic.Models;
 using HSZF_08_Practice.Shared.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HSZF_08_Practice.WebAPI.Controllers
 {
-    [Route("[controller]")]
+    [Route("[controller]/[action]")]
     [ApiController]
     public class MovieController : ControllerBase
     {
@@ -17,39 +18,47 @@ namespace HSZF_08_Practice.WebAPI.Controllers
             this.movieService = movieService;
         }
 
-        // GET: /<MovieController>
+        // GET: /<MovieController>/List
         [HttpGet]
-        public IEnumerable<MovieListingDTO> Get()
+        public IEnumerable<MovieListingDTO> List()
         {
             return movieService.GetAllForListing();
         }
 
-        // GET /<MovieController>/5
+        // GET /<MovieController>/Get/5
         [HttpGet("{id}")]
         public MovieCommonDataDTO? Get(int id)
         {
             return movieService.GetCommonDataById(id);
         }
 
-        // POST /<MovieController>
+        // POST /<MovieController>/Create
         [HttpPost]
-        public void Post([FromBody] MovieEditDTO movie)
+        public void Create([FromBody] MovieEditDTO movie)
         {
             movieService.Create(movie);
         }
 
-        // PUT /<MovieController>
+        // PUT /<MovieController>/Update
         [HttpPut]
-        public void Put([FromBody] MovieEditDTO movie)
+        public void Update([FromBody] MovieEditDTO movie)
         {
             movieService.UpdateMovie(movie);
         }
 
-        // DELETE /<MovieController>/5
+        // DELETE /<MovieController>/Delete/5
         [HttpDelete("{id}")]
         public void Delete(int id)
         {
             movieService.Delete(id);
+        }
+
+        // Custom endpoint
+        // /<MovieController>/GetMoviesWithRoles
+        [HttpGet]
+        public IEnumerable<DetailedMovieDTO> GetMoviesWithRoles()
+        {
+            return movieService.GetMoviesWithRoles();
         }
     }
 }

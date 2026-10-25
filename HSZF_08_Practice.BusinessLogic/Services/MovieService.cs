@@ -149,7 +149,7 @@ namespace HSZF_08_Practice.BusinessLogic.Services
         /// Query 3: Get movies with role numbers over 14 roles, including director name and rating.
         /// </summary>
         /// <returns></returns>
-        public List<DetailedMovie> GetMoviesWithRoles()
+        public List<DetailedMovieDTO> GetMoviesWithRoles()
         {
             var groupedRoles = roleRepository.GetAll().GroupBy(x => x.MovieId).Select(x => new
             {
@@ -162,7 +162,7 @@ namespace HSZF_08_Practice.BusinessLogic.Services
                                          on movie.Id equals roles.MovieId
                                       where roles.RoleNumbers >= 15
                                       orderby roles.RoleNumbers descending
-                                      select new DetailedMovie()
+                                      select new DetailedMovieDTO()
                                       {
                                           Id = movie.Id,
                                           Title = movie.Title,
