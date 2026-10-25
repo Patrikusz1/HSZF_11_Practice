@@ -1,4 +1,6 @@
-﻿namespace HSZF_08_Practice.WebAPI.Infrastructure
+﻿using HSZF_08_Practice.WebAPI.Exceptions;
+
+namespace HSZF_08_Practice.WebAPI.Infrastructure
 {
     public static class DependencyRegister
     {
@@ -6,7 +8,8 @@
         {
             BusinessLogic.Infrastructure.DependencyRegister.RegisterCustomServices(services);
 
-            // TODO: Register here your Web related interface pairs into IoC
+            // Register here your Web related interface pairs into IoC
+            services.AddExceptionHandler<GlobalExceptionHandler>();
 
             return services;
         }

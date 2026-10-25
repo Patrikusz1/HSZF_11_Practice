@@ -1,4 +1,5 @@
 using HSZF_08_Practice.WebAPI.Infrastructure;
+using Microsoft.AspNetCore.Diagnostics;
 
 namespace HSZF_08_Practice.WebAPI
 {
@@ -14,6 +15,7 @@ namespace HSZF_08_Practice.WebAPI
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddProblemDetails();
 
             builder.Services.RegisterCustomServices();
 
@@ -33,8 +35,15 @@ namespace HSZF_08_Practice.WebAPI
                 });
             }
 
-            app.UseAuthorization();
+            //app.UseExceptionHandler(x => x.Run(async ctx =>
+            //{
+            //    var exception = ctx.Features.Get<IExceptionHandlerPathFeature>().Error;
+            //    var response = new { Error = exception };
+            //    await ctx.Response.WriteAsJsonAsync(response);
+            //}));
+            app.UseExceptionHandler();
 
+            app.UseAuthorization();
 
             app.MapControllers();
 
