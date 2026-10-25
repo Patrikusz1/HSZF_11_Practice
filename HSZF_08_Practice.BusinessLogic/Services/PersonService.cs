@@ -1,7 +1,10 @@
 ﻿using HSZF_08_Practice.BusinessLogic.Interfaces;
-using HSZF_08_Practice.BusinessLogic.Models;
 using HSZF_08_Practice.DataAccess.Interfaces;
+using HSZF_08_Practice.Shared.DTOs;
+using HSZF_08_Practice.Shared.DTOs.Actor;
+using HSZF_08_Practice.Shared.DTOs.Director;
 using HSZF_08_Practice.Shared.Entities;
+using HSZF_08_Practice.Shared.Models;
 
 namespace HSZF_08_Practice.BusinessLogic.Services
 {
@@ -27,6 +30,15 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return directorRepository.GetAll().ToList();
         }
 
+        public List<DirectorListingDTO> GetAllForDirectorListing()
+        {
+            return directorRepository.GetAll().Select(x => new DirectorListingDTO()
+            {
+                Id = x.Id,
+                Name = x.Name,
+            }).ToList();
+        }
+
         public Director? GetDirectorById(int id)
         {
             // TODO: check permission
@@ -34,23 +46,51 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return directorRepository.GetById(id);
         }
 
-        public void CreateDirector(Director director)
+        public DirectorDetailsDTO? GetDirectorDetailsDataById(int id)
         {
             // TODO: check permission
 
+            return directorRepository.GetAll()
+                    .Where(x => x.Id == id)
+                    .Select(x => new DirectorDetailsDTO()
+                    {
+                        Id = x.Id,
+                        Name = x.Name,
+                        Movies = x.Movies.Select(y => new MovieCommonDataDTO() // Lazy load!
+                        {
+                            Id = y.Id,
+                            DirectorId = y.DirectorId, // Not necessary | redundant
+                            Income = y.Income,
+                            Rating = y.Rating,
+                            Release = y.Release,
+                            Title = y.Title
+                        }).ToList()
+                    })
+                    .SingleOrDefault();
+        }
+
+        public void CreateDirector(DirectorEditDTO director)
+        {
+            // TODO: check permission
+
+            var directorForCreate = new Director()
+            {
+                Name = director.Name,
+            };
+
             // TODO: validate director data
-            if (string.IsNullOrWhiteSpace(director.Name))
+            if (string.IsNullOrWhiteSpace(directorForCreate.Name))
             {
                 throw new ArgumentException("Director name cannot be empty."); // Or collect into a result object
             }
 
-            var result = directorRepository.Create(director);
+            var result = directorRepository.Create(directorForCreate);
             director.Id = result.Id; // Update the director object with the generated ID
 
             // TODO: log the creation
         }
 
-        public void UpdateDirector(Director director)
+        public void UpdateDirector(DirectorEditDTO director)
         {
             // TODO: check permission
 
@@ -101,6 +141,15 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return actorRepository.GetAll().ToList();
         }
 
+        public List<ActorListingDTO> GetAllForActorListing()
+        {
+            return actorRepository.GetAll().Select(x => new ActorListingDTO()
+            {
+                Id = x.Id,
+                Name = x.Name,
+            }).ToList();
+        }
+
         public Actor? GetActorById(int id)
         {
             // TODO: check permission
@@ -108,23 +157,52 @@ namespace HSZF_08_Practice.BusinessLogic.Services
             return actorRepository.GetById(id);
         }
 
-        public void CreateActor(Actor actor)
+        public ActorDetailsDTO? GetActorDetailsDataById(int id)
         {
             // TODO: check permission
 
+            return actorRepository.GetAll()
+                    .Where(x => x.Id == id)
+                    .Select(x => new ActorDetailsDTO()
+                    {
+                        Id = x.Id,
+                        Name = x.Name,
+                        Roles = x.Roles.Select(y => new RoleListingDTO() // Lazy load!
+                        {
+                            Id = y.Id,
+                            ActorId = y.ActorId,
+                            ActorName = x.Name, // Not necessary / redundant!
+                            MovieId = y.MovieId,
+                            MovieTitle = y.Movie.Title, // Lazy load again!
+                            Priority = y.Priority,
+                            RoleName = y.Name
+                        }).ToList()
+                    })
+                    .SingleOrDefault();
+        }
+
+        public void CreateActor(ActorEditDTO actor)
+        {
+            // TODO: check permission
+
+            var actorForCreate = new Actor()
+            {
+                Name = actor.Name,
+            };
+
             // TODO: validate Actor data
-            if (string.IsNullOrWhiteSpace(actor.Name))
+            if (string.IsNullOrWhiteSpace(actorForCreate.Name))
             {
                 throw new ArgumentException("Actor name cannot be empty."); // Or collect into a result object
             }
 
-            var result = actorRepository.Create(actor);
+            var result = actorRepository.Create(actorForCreate);
             actor.Id = result.Id; // Update the Actor object with the generated ID
 
             // TODO: log the creation
         }
 
-        public void UpdateActor(Actor actor)
+        public void UpdateActor(ActorEditDTO actor)
         {
             // TODO: check permission
 
@@ -202,11 +280,11 @@ namespace HSZF_08_Practice.BusinessLogic.Services
         /// Query 4: Get director statistics for directors who have directed at least 2 movies, including the number of movies, average rating, total income, and highest income.
         /// </summary>
         /// <returns></returns>
-        public List<DirectorStat> GetDirectorStat()
+        public List<DirectorStatDTO> GetDirectorStat()
         {
             var directors = from d in directorRepository.GetAll()
                             where d.Movies.Count() >= 2 // LazyLoad!!
-                            select new DirectorStat()
+                            select new DirectorStatDTO()
                             {
                                 DirectorName = d.Name,
                                 NumberOfMovies = d.Movies.Count(),

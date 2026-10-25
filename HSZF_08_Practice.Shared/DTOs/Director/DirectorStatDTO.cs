@@ -1,6 +1,6 @@
-﻿namespace HSZF_08_Practice.BusinessLogic.Models
+﻿namespace HSZF_08_Practice.Shared.Models
 {
-    public class DirectorStat
+    public class DirectorStatDTO
     {
         public string DirectorName { get; set; }
         public int NumberOfMovies { get; set; }

@@ -1,4 +1,4 @@
-﻿namespace HSZF_08_Practice.BusinessLogic.Models
+﻿namespace HSZF_08_Practice.Shared.Models
 {
     public class ActorPairs
     {

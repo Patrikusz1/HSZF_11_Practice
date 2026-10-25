@@ -1,5 +1,7 @@
-﻿using HSZF_08_Practice.BusinessLogic.Models;
+﻿using HSZF_08_Practice.Shared.DTOs.Actor;
+using HSZF_08_Practice.Shared.DTOs.Director;
 using HSZF_08_Practice.Shared.Entities;
+using HSZF_08_Practice.Shared.Models;
 
 namespace HSZF_08_Practice.BusinessLogic.Interfaces
 {
@@ -9,9 +11,11 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
 
         List<Director> GetAllDirectors();
         Director? GetDirectorById(int id);
-        void CreateDirector(Director director);
-        void UpdateDirector(Director director);
+        void CreateDirector(DirectorEditDTO director);
+        void UpdateDirector(DirectorEditDTO director);
         void DeleteDirector(int id);
+        List<DirectorListingDTO> GetAllForDirectorListing();
+        DirectorDetailsDTO? GetDirectorDetailsDataById(int id);
 
         #endregion
 
@@ -19,9 +23,11 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
 
         List<Actor> GetAllActors();
         Actor? GetActorById(int id);
-        void CreateActor(Actor actor);
-        void UpdateActor(Actor actor);
+        void CreateActor(ActorEditDTO actor);
+        void UpdateActor(ActorEditDTO actor);
         void DeleteActor(int id);
+        List<ActorListingDTO> GetAllForActorListing();
+        ActorDetailsDTO? GetActorDetailsDataById(int id);
 
         #endregion
 
@@ -35,6 +41,6 @@ namespace HSZF_08_Practice.BusinessLogic.Interfaces
         /// Query 4: Get director statistics for directors who have directed at least 2 movies, including the number of movies, average rating, total income, and highest income.
         /// </summary>
         /// <returns></returns>
-        List<DirectorStat> GetDirectorStat();
+        List<DirectorStatDTO> GetDirectorStat();
     }
 }
