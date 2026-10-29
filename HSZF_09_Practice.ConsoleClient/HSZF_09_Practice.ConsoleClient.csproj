@@ -12,8 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HSZF_09_Practice.BusinessLogic\HSZF_09_Practice.BusinessLogic.csproj" />
-    <ProjectReference Include="..\HSZF_09_Practice.DataAccess\HSZF_09_Practice.DataAccess.csproj" />
     <ProjectReference Include="..\HSZF_09_Practice.Shared\HSZF_09_Practice.Shared.csproj" />
   </ItemGroup>
 
