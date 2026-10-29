@@ -1,10 +1,6 @@
 ﻿using ConsoleTools;
-using HSZF_09_Practice.BusinessLogic.Interfaces;
-using HSZF_09_Practice.BusinessLogic.Services;
-using HSZF_09_Practice.DataAccess.Contexts;
-using HSZF_09_Practice.DataAccess.Repositories;
+using HSZF_09_Practice.ConsoleClient.HTTPClient;
 using HSZF_09_Practice.Shared.DTOs.Director;
-using HSZF_09_Practice.Shared.Entities;
 
 namespace HSZF_09_Practice.ConsoleClient
 {
@@ -14,61 +10,47 @@ namespace HSZF_09_Practice.ConsoleClient
         {
             Console.WriteLine("Movie DB handler app");
 
-            var context = new MovieDBContext();
-            var directorRepository = new DirectorRepository(context);
-            var actorRepository = new ActorRepository(context);
-            var roleRepository = new RoleRepository(context);
-            var movieRepository = new MovieRepository(context);
+            var client = new Client("http://localhost:3113", new HttpClient());
 
-            var personService = new PersonService(directorRepository, actorRepository, roleRepository);
-            var movieService = new MovieService(movieRepository, roleRepository, directorRepository);
-            var roleService = new RoleService(roleRepository, actorRepository, movieRepository);
-
-            ConsoleMenu consoleMenu = GetMenu(personService, movieService, roleService);
+            ConsoleMenu consoleMenu = GetMenu(client);
 
             consoleMenu.Show();
         }
 
-        private static ConsoleMenu GetMenu(PersonService personService, MovieService movieService, RoleService roleService)
+        private static ConsoleMenu GetMenu(Client client)
         {
             var consoleMenu = new ConsoleMenu();
 
             consoleMenu
-                .Add("Director", GetDirectorSubMenu(personService).Show)
+                .Add("Director", GetDirectorSubMenu(client).Show)
                 // TODO: Add similar menu items for Actor, Movie, and Role management
                 .Add("Query #1: Films with Director Data", () =>
                 {
-                    FilmsWithDirectorData(movieService);
+                    FilmsWithDirectorData(client);
 
                     Console.ReadLine();
                 })
                 .Add("Query #2: Roles by actors", () =>
                 {
-                    RolesByActors(roleService);
-
-                    Console.ReadLine();
-                })
-                .Add("Query #2: Roles by actors with eager load", () =>
-                {
-                    RolesByActorsWithEagerLoad(roleService);
+                    RolesByActors(client);
 
                     Console.ReadLine();
                 })
                 .Add("Query #3: Movies with roles", () =>
                 {
-                    MoviesWithRoles(movieService);
+                    MoviesWithRoles(client);
 
                     Console.ReadLine();
                 })
                 .Add("Query #4: Director stats", () =>
                 {
-                    DirectorStat(personService);
+                    DirectorStat(client);
 
                     Console.ReadLine();
                 })
                 .Add("Query #5: Actor pairs in same movies", () =>
                 {
-                    ActorPairsInSameMovies(personService);
+                    ActorPairsInSameMovies(client);
 
                     Console.ReadLine();
                 })
@@ -79,12 +61,12 @@ namespace HSZF_09_Practice.ConsoleClient
             return consoleMenu;
         }
 
-        private static ConsoleMenu GetDirectorSubMenu(IPersonService personService)
+        private static ConsoleMenu GetDirectorSubMenu(Client client)
         {
             return new ConsoleMenu([], 1)
             .Add("List all", () =>
             {
-                foreach (var director in personService.GetAllDirectors())
+                foreach (var director in client.PersonListDirectors())
                 {
                     Console.WriteLine($"Id: {director.Id}, Name: {director.Name}");
                 }
@@ -96,13 +78,14 @@ namespace HSZF_09_Practice.ConsoleClient
                 Console.Write("Enter director name: ");
                 var name = Console.ReadLine();
 
-                var director = new DirectorEditDTO
+                var director = new DirectorCreateDTO
                 {
                     Name = name
                 };
-                personService.CreateDirector(director);
 
-                Console.WriteLine($"Director created with Id: {director.Id}");
+                client.PersonCreateDirector(director);
+
+                Console.WriteLine($"Director created.");
 
                 Console.ReadLine();
             })
@@ -111,7 +94,7 @@ namespace HSZF_09_Practice.ConsoleClient
                 Console.Write("Enter director Id to update: ");
                 var id = int.Parse(Console.ReadLine());
 
-                var existingDirector = personService.GetDirectorById(id);
+                var existingDirector = client.PersonGetDirector(id);
 
                 if (existingDirector == null)
                 {
@@ -128,7 +111,7 @@ namespace HSZF_09_Practice.ConsoleClient
                     Name = newName
                 };
 
-                personService.UpdateDirector(model);
+                client.PersonUpdateDirector(model);
 
                 Console.WriteLine("Director updated successfully.");
 
@@ -139,18 +122,18 @@ namespace HSZF_09_Practice.ConsoleClient
                 Console.Write("Enter director Id to delete: ");
                 var id = int.Parse(Console.ReadLine());
 
-                personService.DeleteDirector(id);
+                client.PersonDeleteDirector(id);
 
                 Console.WriteLine("Director deleted successfully.");
             })
             .Add("Back to main menu", ConsoleMenu.Close);
         }
-        private static void ActorPairsInSameMovies(IPersonService personService)
+        private static void ActorPairsInSameMovies(Client client)
         {
             // Query5
             Console.WriteLine("--- Query #5: Actor pairs in same movies ---");
 
-            var actorPairs = personService.GetActorPairsInSameMovies();
+            var actorPairs = client.PersonGetActorPairsInSameMovies();
 
             foreach (var actor in actorPairs)
             {
@@ -158,12 +141,12 @@ namespace HSZF_09_Practice.ConsoleClient
             }
         }
 
-        private static void DirectorStat(IPersonService personService)
+        private static void DirectorStat(Client client)
         {
             //Query 4
             Console.WriteLine("--- Query #4: DirectorStats ---");
 
-            var directors = personService.GetDirectorStat();
+            var directors = client.PersonGetDirectorStat();
 
             foreach (var director in directors)
             {
@@ -171,12 +154,12 @@ namespace HSZF_09_Practice.ConsoleClient
             }
         }
 
-        private static void MoviesWithRoles(IMovieService movieService)
+        private static void MoviesWithRoles(Client client)
         {
             // Query 3
             Console.WriteLine("---Query #3: Movies with role numbers over 14 roles  ---");
 
-            var moviesWithRoleNums = movieService.GetMoviesWithRoles();
+            var moviesWithRoleNums = client.MovieGetMoviesWithRoles();
 
             foreach (var movie in moviesWithRoleNums)
             {
@@ -184,11 +167,11 @@ namespace HSZF_09_Practice.ConsoleClient
             }
         }
 
-        private static void RolesByActors(IRoleService roleService)
+        private static void RolesByActors(Client client)
         {
             // Query #2
             Console.WriteLine("--- Query #2: Actors with their roles in movies up to role priority 5 --- ");
-            var actorsWithRoles = roleService.GetRolesByActors();
+            var actorsWithRoles = client.RoleGetRolesWithActorsAndMovieTitles();
 
             foreach (var actor in actorsWithRoles)
             {
@@ -196,25 +179,11 @@ namespace HSZF_09_Practice.ConsoleClient
             }
         }
 
-        private static void RolesByActorsWithEagerLoad(IRoleService roleService)
-        {
-            // Query #2
-            Console.WriteLine("--- Query #2: Actors with their roles in movies up to role priority 5 --- ");
-            Console.WriteLine("\nWith navprops and eager load:");
-
-            var actorsWithRoles2 = roleService.GetRolesByActorsWithEagerLoad();
-
-            foreach (var actor in actorsWithRoles2)
-            {
-                Console.WriteLine("{0} | {1} | {2} | {3}", actor.ActorName, actor.MovieTitle, actor.RoleName, actor.Priority);
-            }
-        }
-
-        private static void FilmsWithDirectorData(IMovieService movieService)
+        private static void FilmsWithDirectorData(Client client)
         {
             // Query #1.
             Console.WriteLine("--- Query #1: Films with director data --- ");
-            var movieDetails = movieService.GetFilmsWithDirectorData();
+            var movieDetails = client.MovieList();
 
             foreach (var movie in movieDetails)
             {
