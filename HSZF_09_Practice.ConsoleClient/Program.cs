@@ -11,6 +11,7 @@ namespace HSZF_09_Practice.ConsoleClient
             Console.WriteLine("Movie DB handler app");
 
             var client = new Client("http://localhost:3113", new HttpClient());
+            client.JsonSerializerSettings.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
 
             ConsoleMenu consoleMenu = GetMenu(client);
 
