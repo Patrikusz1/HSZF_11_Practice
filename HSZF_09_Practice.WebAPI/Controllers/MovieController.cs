@@ -1,5 +1,4 @@
 ﻿using HSZF_09_Practice.BusinessLogic.Interfaces;
-using HSZF_09_Practice.BusinessLogic.Models;
 using HSZF_09_Practice.Shared.DTOs;
 using Microsoft.AspNetCore.Mvc;
 

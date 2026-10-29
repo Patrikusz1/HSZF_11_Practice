@@ -1,7 +1,6 @@
 ﻿using HSZF_09_Practice.BusinessLogic.Extensions;
 using HSZF_09_Practice.BusinessLogic.Interfaces;
 using HSZF_09_Practice.BusinessLogic.Models;
-using HSZF_09_Practice.DataAccess.Contexts;
 using HSZF_09_Practice.DataAccess.Interfaces;
 using HSZF_09_Practice.Shared.DTOs;
 using HSZF_09_Practice.Shared.Entities;

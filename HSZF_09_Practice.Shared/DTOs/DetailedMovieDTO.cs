@@ -1,4 +1,4 @@
-﻿namespace HSZF_09_Practice.BusinessLogic.Models
+﻿namespace HSZF_09_Practice.Shared.DTOs
 {
     public class DetailedMovieDTO
     {
