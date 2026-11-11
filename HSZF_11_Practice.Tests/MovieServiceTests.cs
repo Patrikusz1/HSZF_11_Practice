@@ -1,6 +1,7 @@
 ﻿using HSZF_11_Practice.BusinessLogic.Models;
 using HSZF_11_Practice.BusinessLogic.Services;
 using HSZF_11_Practice.DataAccess.Interfaces;
+using HSZF_11_Practice.Shared.DTOs;
 using HSZF_11_Practice.Shared.Entities;
 using Moq;
 using NUnit.Framework;
@@ -56,7 +57,7 @@ namespace HSZF_11_Practice.Tests
         {
             // Arrange
             // Simple model for create
-            var movieForCreate = new Movie
+            var movieForCreate = new MovieEditDTO
             {
                 Title = title,
                 Release = new DateTime(releaseYear, 1, 1),
@@ -64,14 +65,20 @@ namespace HSZF_11_Practice.Tests
                 Rating = rating,
                 DirectorId = directorId
             };
-            int movieIdBeforeCreate = movieForCreate.Id;
 
             // Imitate repo behaviour
             var nextId = new Random().Next(1, 1000);
             movieRepository.Setup(m => m.Create(It.IsAny<Movie>())).Returns<Movie>(m =>
             {
-                movieForCreate.Id = nextId;
-                return movieForCreate;
+                return new Movie
+                {
+                    Id = nextId,
+                    Title = movieForCreate.Title,
+                    Release = movieForCreate.Release,
+                    Income = movieForCreate.Income,
+                    Rating = movieForCreate.Rating,
+                    DirectorId = movieForCreate.DirectorId
+                };
             });
             directorRepository.Setup(x => x.Exists(It.IsNotIn(GetTheoreticalDirectorIds()))).Returns(false);
             directorRepository.Setup(x => x.Exists(It.IsIn(GetTheoreticalDirectorIds()))).Returns(true);
@@ -80,7 +87,7 @@ namespace HSZF_11_Practice.Tests
             service.Create(movieForCreate); // This will call the repository's Create method, which will set the Id of movieForCreate
 
             // Assert
-            Assert.That(movieForCreate.Id, Is.Not.EqualTo(movieIdBeforeCreate));
+            Assert.That(movieForCreate.Id, Is.Not.EqualTo(0));
             movieRepository.Verify(m => m.Create(It.IsAny<Movie>()), Times.Once);
             movieRepository.VerifyNoOtherCalls();
             roleRepository.VerifyNoOtherCalls();
@@ -107,7 +114,7 @@ namespace HSZF_11_Practice.Tests
         {
             // Arrange
             // Simple model for create
-            var movieForCreate = new Movie
+            var movieForCreate = new MovieEditDTO
             {
                 Title = title,
                 Release = new DateTime(releaseYear, 1, 1),
@@ -158,7 +165,7 @@ namespace HSZF_11_Practice.Tests
             };
 
             // Change if the parameters are not null, otherwise keep the original values
-            var movieForUpdate = new Movie
+            var movieForUpdate = new MovieEditDTO
             {
                 Id = createdMovie.Id,
                 Title = title ?? createdMovie.Title,
@@ -222,7 +229,7 @@ namespace HSZF_11_Practice.Tests
 
             // Change if the parameters are not null, otherwise keep the original values
             // note: if title is null and all other parameters are null we eant to change null
-            var movieForUpdate = new Movie
+            var movieForUpdate = new MovieEditDTO
             {
                 Id = createdMovie.Id,
                 Title = title != null || title == null && releaseYear == null && income == null && rating == null && directorId == null
