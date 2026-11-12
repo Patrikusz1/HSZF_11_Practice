@@ -22,12 +22,14 @@
         "HSZF_11_Practice.Shared.DTOs",
         "HSZF_11_Practice.Shared.DTOs.Actor",
         "HSZF_11_Practice.Shared.DTOs.Director",
-        "HSZF_11_Practice.Shared.Models"
+        "HSZF_11_Practice.Shared.Models",
+        "HSZF_11_Practice.Shared.Models.Listing"
       ],
       "exposeJsonSerializerSettings": true,
       "generateDtoTypes": false,
       "operationGenerationMode": "SingleClientFromPathSegments",
-      "handleReferences": true
+      "handleReferences": true,
+      "generateOptionalParameters": true
     }
   }
 }

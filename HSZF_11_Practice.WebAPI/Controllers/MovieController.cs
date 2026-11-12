@@ -1,5 +1,6 @@
 ﻿using HSZF_11_Practice.BusinessLogic.Interfaces;
 using HSZF_11_Practice.Shared.DTOs;
+using HSZF_11_Practice.Shared.Models.Listing;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -19,9 +20,9 @@ namespace HSZF_11_Practice.WebAPI.Controllers
 
         // GET: /<MovieController>/List
         [HttpGet]
-        public IEnumerable<MovieListingDTO> List()
+        public IEnumerable<MovieListingDTO> List(MovieListingConfigurator? cfg = null)
         {
-            return movieService.GetAllForListing();
+            return movieService.GetAllForListing(cfg);
         }
 
         // GET /<MovieController>/Get/5

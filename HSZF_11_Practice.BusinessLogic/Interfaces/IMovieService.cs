@@ -1,6 +1,7 @@
 ﻿using HSZF_11_Practice.BusinessLogic.Models;
 using HSZF_11_Practice.Shared.DTOs;
 using HSZF_11_Practice.Shared.Entities;
+using HSZF_11_Practice.Shared.Models.Listing;
 
 namespace HSZF_11_Practice.BusinessLogic.Interfaces
 {
@@ -26,7 +27,7 @@ namespace HSZF_11_Practice.BusinessLogic.Interfaces
         /// </summary>
         /// <returns></returns>
         List<DetailedMovieDTO> GetMoviesWithRoles();
-        List<MovieListingDTO> GetAllForListing();
+        List<MovieListingDTO> GetAllForListing(MovieListingConfigurator? cfg = null);
         MovieCommonDataDTO? GetCommonDataById(int id);
     }
 }

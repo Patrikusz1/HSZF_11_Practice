@@ -4,6 +4,7 @@ using HSZF_11_Practice.BusinessLogic.Models;
 using HSZF_11_Practice.DataAccess.Interfaces;
 using HSZF_11_Practice.Shared.DTOs;
 using HSZF_11_Practice.Shared.Entities;
+using HSZF_11_Practice.Shared.Models.Listing;
 
 namespace HSZF_11_Practice.BusinessLogic.Services
 {
@@ -27,16 +28,27 @@ namespace HSZF_11_Practice.BusinessLogic.Services
             return movieRepository.GetAll().ToList();
         }
 
-        public List<MovieListingDTO> GetAllForListing()
+        public List<MovieListingDTO> GetAllForListing(MovieListingConfigurator? cfg = null)
         {
             // TODO: check permission
+            var baseQuery = movieRepository.GetAll()
+                .Join(directorRepository.GetAll(),
+                    x => x.DirectorId,
+                    x => x.Id,
+                    (m, d) => new MovieListingDTO(m.Id, m.Title, m.Income, m.Rating, m.Release, m.DirectorId, d.Name)); // The ctor based projection can fail on real DB usage
 
-            return movieRepository.GetAll()
-                   .Join(directorRepository.GetAll(),
-                      x => x.DirectorId,
-                      x => x.Id,
-                      (m, d) => new MovieListingDTO(m.Id, m.Title, m.Income, m.Rating, m.Release, m.DirectorId, d.Name)) // The ctor based projection can fail on real DB usage
-                   .ToList();
+            // Apply pagination and filtering if cfg is provided
+            if (cfg != null)
+            {
+                baseQuery = baseQuery.Skip((cfg.Page - 1) * cfg.PageSize).Take(cfg.PageSize);
+
+                if (cfg.YearFilter.HasValue)
+                {
+                    baseQuery = baseQuery.Where(x => x.Release.Year == cfg.YearFilter.Value);
+                }
+            }
+
+            return baseQuery.ToList();
         }
 
         public Movie? GetById(int id)
