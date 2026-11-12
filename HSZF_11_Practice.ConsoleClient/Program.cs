@@ -10,6 +10,7 @@ namespace HSZF_11_Practice.ConsoleClient
 {
     internal class Program
     {
+        // If you dont use console menu, you have to use async Main method and await the async calls, otherwise you will get an exception.
         static void Main(string[] args)
         {
             Console.WriteLine("Movie DB handler app");
@@ -72,6 +73,33 @@ namespace HSZF_11_Practice.ConsoleClient
                     for (int i = 1; i <= 10; i++)
                     {
                         var movieParts = client.MovieList(new MovieListingConfigurator(i, 5));
+
+                        movies.AddRange(movieParts);
+
+                        Console.WriteLine("{0}. page of movies:", i);
+
+                        foreach (var movie in movieParts)
+                        {
+                            DisplayMovie(movie);
+                        }
+                    }
+
+                    sw.Stop();
+
+                    Console.WriteLine("Total fetch time: {0}", TimeSpan.FromMilliseconds(sw.ElapsedMilliseconds));
+                    Console.ReadLine();
+                })
+                .Add("Sequental movie getting page-by-page WITH ASYNC calls", async (CancellationToken ct) => // This ct is necessary here to handle as task returned function
+                {
+                    var sw = new Stopwatch();
+                    var movies = new List<MovieListingDTO>();
+
+                    // Get data page by page
+                    sw.Start();
+
+                    for (int i = 1; i <= 10; i++)
+                    {
+                        var movieParts = await client.MovieListAsync(new MovieListingConfigurator(i, 5));
 
                         movies.AddRange(movieParts);
 
