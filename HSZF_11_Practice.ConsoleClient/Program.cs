@@ -160,6 +160,23 @@ namespace HSZF_11_Practice.ConsoleClient
                     Console.WriteLine("Total fetch time: {0}", TimeSpan.FromMilliseconds(sw.ElapsedMilliseconds));
                     Console.ReadLine();
                 })
+                .Add("Average ratings by year", () =>
+                {
+                    for (int i = 2000; i <= 2026; i++)
+                    {
+                        var localI = i;
+
+                        Task.Run(() =>
+                        {
+                            var movies = client.MovieList(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
+
+                            var avgRating = movies.Any() ? movies.Average(x => x.Rating) : 0;
+                            Console.WriteLine("{0}: {1}", localI, avgRating);
+                        });
+                    }
+
+                    Console.ReadLine();
+                })
                 .Add("Back to main menu", ConsoleMenu.Close);
         }
 
