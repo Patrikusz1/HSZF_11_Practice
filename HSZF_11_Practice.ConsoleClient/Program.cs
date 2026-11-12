@@ -174,12 +174,13 @@ namespace HSZF_11_Practice.ConsoleClient
                         {
                             var movies = await client.MovieListAsync(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
 
-                            totalMoviesCount += movies.Count;
+                            Interlocked.Add(ref totalMoviesCount, movies.Count);
 
                             var avgRating = movies.Any() ? movies.Average(x => x.Rating) : 0;
 
                             lock (LockObject)
                             {
+                                //totalMoviesCount += movies.Count;
                                 Console.ResetColor();
                                 Console.SetCursorPosition(0, 8);
                                 Console.WriteLine("Total movies count: {0}", totalMoviesCount);
