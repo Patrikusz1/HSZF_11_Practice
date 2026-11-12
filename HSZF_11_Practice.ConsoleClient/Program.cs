@@ -164,6 +164,8 @@ namespace HSZF_11_Practice.ConsoleClient
                 })
                 .Add("Average ratings by year", () =>
                 {
+                    var totalMoviesCount = 0;
+
                     for (int i = 2000; i <= 2026; i++)
                     {
                         var localI = i;
@@ -172,10 +174,16 @@ namespace HSZF_11_Practice.ConsoleClient
                         {
                             var movies = await client.MovieListAsync(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
 
+                            totalMoviesCount += movies.Count;
+
                             var avgRating = movies.Any() ? movies.Average(x => x.Rating) : 0;
 
                             lock (LockObject)
                             {
+                                Console.ResetColor();
+                                Console.SetCursorPosition(0, 8);
+                                Console.WriteLine("Total movies count: {0}", totalMoviesCount);
+
                                 Console.SetCursorPosition(0, localI - 2000 + 10);
                                 Console.ForegroundColor = localI < 2010 ? ConsoleColor.Red
                                                                         : localI < 2020 ? ConsoleColor.White
