@@ -22,7 +22,19 @@ namespace HSZF_11_Practice.WebAPI.Controllers
         [HttpGet]
         public IEnumerable<MovieListingDTO> List(MovieListingConfigurator? cfg = null)
         {
-            return movieService.GetAllForListing(cfg);
+            var movies = movieService.GetAllForListing(cfg);
+
+#if DEBUG
+            // Under the if DEBUG macro, these lines only builds for debugging build target. If you build for Release (in production, this will excluded)
+            var rnd = new Random();
+
+            if (movies.Count > 0)
+            {
+                Thread.Sleep(rnd.Next(200, 501));
+            }
+#endif
+
+            return movies;
         }
 
         // GET /<MovieController>/Get/5

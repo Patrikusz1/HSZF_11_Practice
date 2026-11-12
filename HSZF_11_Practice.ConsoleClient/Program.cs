@@ -3,6 +3,8 @@ using HSZF_11_Practice.ConsoleClient.HTTPClient;
 using HSZF_11_Practice.Shared.DTOs;
 using HSZF_11_Practice.Shared.DTOs.Actor;
 using HSZF_11_Practice.Shared.DTOs.Director;
+using HSZF_11_Practice.Shared.Models.Listing;
+using System.Diagnostics;
 
 namespace HSZF_11_Practice.ConsoleClient
 {
@@ -57,6 +59,33 @@ namespace HSZF_11_Practice.ConsoleClient
                 {
                     ActorPairsInSameMovies(client);
 
+                    Console.ReadLine();
+                })
+                .Add("Sequental movie getting page-by-page", () =>
+                {
+                    var sw = new Stopwatch();
+                    var movies = new List<MovieListingDTO>();
+
+                    // Get data page by page
+                    sw.Start();
+
+                    for (int i = 1; i <= 10; i++)
+                    {
+                        var movieParts = client.MovieList(new MovieListingConfigurator(i, 5));
+
+                        movies.AddRange(movieParts);
+
+                        Console.WriteLine("{0}. page of movies:", i);
+
+                        foreach (var movie in movieParts)
+                        {
+                            DisplayMovie(movie);
+                        }
+                    }
+
+                    sw.Stop();
+
+                    Console.WriteLine("Total fetch time: {0}", TimeSpan.FromMilliseconds(sw.ElapsedMilliseconds));
                     Console.ReadLine();
                 })
                 .Add("Quit", () =>
@@ -209,7 +238,7 @@ namespace HSZF_11_Practice.ConsoleClient
             {
                 foreach (var movie in client.MovieList())
                 {
-                    Console.WriteLine($"Id: {movie.Id}, Title: {movie.Title}, Released: {movie.Release.Year}, Income: {movie.Income}, Rating: {movie.Rating}, DirectorId: {movie.DirectorId}, DirectorName: {movie.DirectorName}");
+                    DisplayMovie(movie);
                 }
 
                 Console.ReadLine();
@@ -318,6 +347,11 @@ namespace HSZF_11_Practice.ConsoleClient
                 Console.WriteLine("Movie deleted successfully.");
             })
             .Add("Back to main menu", ConsoleMenu.Close);
+        }
+
+        private static void DisplayMovie(MovieListingDTO movie)
+        {
+            Console.WriteLine($"Id: {movie.Id}, Title: {movie.Title}, Released: {movie.Release.Year}, Income: {movie.Income}, Rating: {movie.Rating}, DirectorId: {movie.DirectorId}, DirectorName: {movie.DirectorName}");
         }
 
         private static ConsoleMenu GetRoleSubMenu(Client client)
