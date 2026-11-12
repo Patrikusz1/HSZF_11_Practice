@@ -62,6 +62,17 @@ namespace HSZF_11_Practice.ConsoleClient
 
                     Console.ReadLine();
                 })
+                .Add("Parallel programming", GetParallelProgrammingSubMenu(client).Show)
+                .Add("Quit", () =>
+                {
+                    Environment.Exit(0);
+                });
+            return consoleMenu;
+        }
+
+        private static ConsoleMenu GetParallelProgrammingSubMenu(Client client)
+        {
+            return new ConsoleMenu([], 1)
                 .Add("Sequental movie getting page-by-page", () =>
                 {
                     var sw = new Stopwatch();
@@ -116,11 +127,40 @@ namespace HSZF_11_Practice.ConsoleClient
                     Console.WriteLine("Total fetch time: {0}", TimeSpan.FromMilliseconds(sw.ElapsedMilliseconds));
                     Console.ReadLine();
                 })
-                .Add("Quit", () =>
+                .Add("Async movie getting page-by-page", async (CancellationToken ct) => // This ct is necessary here to handle as task returned function
                 {
-                    Environment.Exit(0);
-                });
-            return consoleMenu;
+                    var sw = new Stopwatch();
+                    var movies = new List<MovieListingDTO>();
+                    var getterTasks = new List<Task<ICollection<MovieListingDTO>>>();
+
+                    // Get data page by page
+                    sw.Start();
+
+                    for (int i = 1; i <= 10; i++)
+                    {
+                        getterTasks.Add(client.MovieListAsync(new MovieListingConfigurator(i, 5)));
+                    }
+
+                    Task.WaitAll(getterTasks);
+
+                    for (int i = 0; i < getterTasks.Count; i++)
+                    {
+                        movies.AddRange(getterTasks[i].Result);
+
+                        Console.WriteLine("{0}. page of movies:", i);
+
+                        foreach (var movie in getterTasks[i].Result)
+                        {
+                            DisplayMovie(movie);
+                        }
+                    }
+
+                    sw.Stop();
+
+                    Console.WriteLine("Total fetch time: {0}", TimeSpan.FromMilliseconds(sw.ElapsedMilliseconds));
+                    Console.ReadLine();
+                })
+                .Add("Back to main menu", ConsoleMenu.Close);
         }
 
         private static ConsoleMenu GetDirectorSubMenu(Client client)

@@ -30,7 +30,8 @@ namespace HSZF_11_Practice.WebAPI.Controllers
 
             if (movies.Count > 0)
             {
-                Thread.Sleep(rnd.Next(200, 501));
+                //Thread.Sleep(rnd.Next(200, 501));
+                Task.Delay(rnd.Next(200, 501)).Wait();
             }
 #endif
 
