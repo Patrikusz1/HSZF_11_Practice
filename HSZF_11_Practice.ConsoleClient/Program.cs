@@ -10,6 +10,8 @@ namespace HSZF_11_Practice.ConsoleClient
 {
     internal class Program
     {
+        static object LockObject = new object();
+
         // If you dont use console menu, you have to use async Main method and await the async calls, otherwise you will get an exception.
         static void Main(string[] args)
         {
@@ -171,9 +173,19 @@ namespace HSZF_11_Practice.ConsoleClient
                             var movies = client.MovieList(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
 
                             var avgRating = movies.Any() ? movies.Average(x => x.Rating) : 0;
-                            Console.WriteLine("{0}: {1}", localI, avgRating);
+
+                            lock (LockObject)
+                            {
+                                Console.SetCursorPosition(0, localI - 2000 + 10);
+                                Console.ForegroundColor = localI < 2010 ? ConsoleColor.Red
+                                                                        : localI < 2020 ? ConsoleColor.White
+                                                                                        : ConsoleColor.Green;
+                                Console.WriteLine("{0}: {1}", localI, avgRating);
+                            }
                         });
                     }
+
+                    Console.ResetColor();
 
                     Console.ReadLine();
                 })
