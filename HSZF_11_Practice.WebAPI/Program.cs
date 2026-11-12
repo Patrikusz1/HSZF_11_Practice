@@ -1,5 +1,4 @@
 using HSZF_11_Practice.WebAPI.Infrastructure;
-using Microsoft.AspNetCore.Diagnostics;
 
 namespace HSZF_11_Practice.WebAPI
 {
@@ -14,6 +13,7 @@ namespace HSZF_11_Practice.WebAPI
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.AddOpenApiDocument();
             builder.Services.AddSwaggerGen();
             builder.Services.AddProblemDetails();
 

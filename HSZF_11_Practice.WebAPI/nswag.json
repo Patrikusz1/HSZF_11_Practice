@@ -1,0 +1,33 @@
+{
+  "runtime": "Net90",
+  "documentGenerator": {
+    "aspNetCoreToOpenApi": {
+      "project": "HSZF_11_Practice.WebAPI.csproj",
+      "configuration": "Debug",
+      "noBuild": true
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "Client",
+      "namespace": "HSZF_11_Practice.ConsoleClient.HTTPClient",
+      "output": "../HSZF_11_Practice.ConsoleClient/HTTPClient/Proxy.cs",
+      "generateClientInterfaces": true,
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "generateExceptionClasses": true,
+      "generateSyncMethods": true,
+      "jsonLibrary": "SystemTextJson",
+      "additionalNamespaceUsages": [
+        "HSZF_11_Practice.Shared.DTOs",
+        "HSZF_11_Practice.Shared.DTOs.Actor",
+        "HSZF_11_Practice.Shared.DTOs.Director",
+        "HSZF_11_Practice.Shared.Models"
+      ],
+      "exposeJsonSerializerSettings": true,
+      "generateDtoTypes": false,
+      "operationGenerationMode": "SingleClientFromPathSegments",
+      "handleReferences": true
+    }
+  }
+}

@@ -4,6 +4,11 @@
 // </auto-generated>
 //----------------------
 
+using HSZF_11_Practice.Shared.DTOs;
+using HSZF_11_Practice.Shared.DTOs.Actor;
+using HSZF_11_Practice.Shared.DTOs.Director;
+using HSZF_11_Practice.Shared.Models;
+
 #pragma warning disable 108 // Disable "CS0108 '{derivedDto}.ToJson()' hides inherited member '{dtoBase}.ToJson()'. Use the new keyword if hiding was intended."
 #pragma warning disable 114 // Disable "CS0114 '{derivedDto}.RaisePropertyChanged(String)' hides inherited member 'dtoBase.RaisePropertyChanged(String)'. To make the current member override that implementation, add the override keyword. Otherwise add the new keyword."
 #pragma warning disable 472 // Disable "CS0472 The result of the expression is always 'false' since a value of type 'Int32' is never equal to 'null' of type 'Int32?'
@@ -22,26 +27,267 @@
 
 namespace HSZF_11_Practice.ConsoleClient.HTTPClient
 {
-    using HSZF_11_Practice.Shared.DTOs;
-    using HSZF_11_Practice.Shared.DTOs.Actor;
-    using HSZF_11_Practice.Shared.DTOs.Director;
-    using HSZF_11_Practice.Shared.Models;
     using System = global::System;
 
     [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class Client
+    public partial interface IClient
     {
-#pragma warning disable 8618
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<MovieListingDTO>> MovieListAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<MovieListingDTO> MovieList();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<MovieListingDTO>> MovieListAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<MovieCommonDataDTO> MovieGetAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        MovieCommonDataDTO MovieGet(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<MovieCommonDataDTO> MovieGetAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO movie);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void MovieCreate(MovieCreateDTO movie);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO movie, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO movie);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void MovieUpdate(MovieEditDTO movie);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO movie, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieDeleteAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void MovieDelete(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task MovieDeleteAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DetailedMovieDTO>> MovieGetMoviesWithRolesAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<DetailedMovieDTO> MovieGetMoviesWithRoles();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DetailedMovieDTO>> MovieGetMoviesWithRolesAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorListingDTO>> PersonListDirectorsAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<DirectorListingDTO> PersonListDirectors();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorListingDTO>> PersonListDirectorsAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<DirectorDetailsDTO> PersonGetDirectorAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        DirectorDetailsDTO PersonGetDirector(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<DirectorDetailsDTO> PersonGetDirectorAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO director);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonCreateDirector(DirectorCreateDTO director);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO director, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO director);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonUpdateDirector(DirectorEditDTO director);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO director, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonDeleteDirectorAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonDeleteDirector(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonDeleteDirectorAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorListingDTO>> PersonListActorsAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<ActorListingDTO> PersonListActors();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorListingDTO>> PersonListActorsAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ActorDetailsDTO> PersonGetActorAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        ActorDetailsDTO PersonGetActor(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ActorDetailsDTO> PersonGetActorAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO actor);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonCreateActor(ActorCreateDTO actor);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO actor, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO actor);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonUpdateActor(ActorEditDTO actor);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO actor, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonDeleteActorAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void PersonDeleteActor(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task PersonDeleteActorAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorPairs>> PersonGetActorPairsInSameMoviesAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<ActorPairs> PersonGetActorPairsInSameMovies();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorPairs>> PersonGetActorPairsInSameMoviesAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorStatDTO>> PersonGetDirectorStatAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<DirectorStatDTO> PersonGetDirectorStat();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorStatDTO>> PersonGetDirectorStatAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleListAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<RoleListingDTO> RoleList();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleListAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<RoleCommonDataDTO> RoleGetAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        RoleCommonDataDTO RoleGet(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<RoleCommonDataDTO> RoleGetAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO role);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void RoleCreate(RoleCreateDTO role);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO role, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO role);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void RoleUpdate(RoleEditDTO role);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO role, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleDeleteAsync(int id);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        void RoleDelete(int id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task RoleDeleteAsync(int id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleGetRolesWithActorsAndMovieTitlesAsync();
+
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Collections.Generic.ICollection<RoleListingDTO> RoleGetRolesWithActorsAndMovieTitles();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="ApiException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleGetRolesWithActorsAndMovieTitlesAsync(System.Threading.CancellationToken cancellationToken);
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class Client : IClient
+    {
+        #pragma warning disable 8618
         private string _baseUrl;
-#pragma warning restore 8618
+        #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
         private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
         private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+    #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public Client(string baseUrl, System.Net.Http.HttpClient httpClient)
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+    #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         {
             BaseUrl = baseUrl;
             _httpClient = httpClient;
@@ -76,14 +322,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         partial void PrepareRequest(System.Net.Http.HttpClient client, System.Net.Http.HttpRequestMessage request, System.Text.StringBuilder urlBuilder);
         partial void ProcessResponse(System.Net.Http.HttpClient client, System.Net.Http.HttpResponseMessage response);
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<MovieListingDTO>> MovieListAsync()
         {
             return MovieListAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<MovieListingDTO> MovieList()
         {
@@ -91,7 +335,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<MovieListingDTO>> MovieListAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -161,14 +404,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<MovieCommonDataDTO> MovieGetAsync(int id)
         {
             return MovieGetAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual MovieCommonDataDTO MovieGet(int id)
         {
@@ -176,7 +417,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<MovieCommonDataDTO> MovieGetAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -250,32 +490,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO body)
+        public virtual System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO movie)
         {
-            return MovieCreateAsync(body, System.Threading.CancellationToken.None);
+            return MovieCreateAsync(movie, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void MovieCreate(MovieCreateDTO body)
+        public virtual void MovieCreate(MovieCreateDTO movie)
         {
-            System.Threading.Tasks.Task.Run(async () => await MovieCreateAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await MovieCreateAsync(movie, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task MovieCreateAsync(MovieCreateDTO movie, System.Threading.CancellationToken cancellationToken)
         {
+            if (movie == null)
+                throw new System.ArgumentNullException("movie");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(movie, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -333,32 +573,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO body)
+        public virtual System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO movie)
         {
-            return MovieUpdateAsync(body, System.Threading.CancellationToken.None);
+            return MovieUpdateAsync(movie, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void MovieUpdate(MovieEditDTO body)
+        public virtual void MovieUpdate(MovieEditDTO movie)
         {
-            System.Threading.Tasks.Task.Run(async () => await MovieUpdateAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await MovieUpdateAsync(movie, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task MovieUpdateAsync(MovieEditDTO movie, System.Threading.CancellationToken cancellationToken)
         {
+            if (movie == null)
+                throw new System.ArgumentNullException("movie");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(movie, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -416,14 +656,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task MovieDeleteAsync(int id)
         {
             return MovieDeleteAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual void MovieDelete(int id)
         {
@@ -431,7 +669,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task MovieDeleteAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -499,14 +736,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DetailedMovieDTO>> MovieGetMoviesWithRolesAsync()
         {
             return MovieGetMoviesWithRolesAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<DetailedMovieDTO> MovieGetMoviesWithRoles()
         {
@@ -514,7 +749,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DetailedMovieDTO>> MovieGetMoviesWithRolesAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -584,14 +818,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorListingDTO>> PersonListDirectorsAsync()
         {
             return PersonListDirectorsAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<DirectorListingDTO> PersonListDirectors()
         {
@@ -599,7 +831,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorListingDTO>> PersonListDirectorsAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -669,14 +900,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<DirectorDetailsDTO> PersonGetDirectorAsync(int id)
         {
             return PersonGetDirectorAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual DirectorDetailsDTO PersonGetDirector(int id)
         {
@@ -684,7 +913,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<DirectorDetailsDTO> PersonGetDirectorAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -758,32 +986,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO body)
+        public virtual System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO director)
         {
-            return PersonCreateDirectorAsync(body, System.Threading.CancellationToken.None);
+            return PersonCreateDirectorAsync(director, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void PersonCreateDirector(DirectorCreateDTO body)
+        public virtual void PersonCreateDirector(DirectorCreateDTO director)
         {
-            System.Threading.Tasks.Task.Run(async () => await PersonCreateDirectorAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await PersonCreateDirectorAsync(director, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task PersonCreateDirectorAsync(DirectorCreateDTO director, System.Threading.CancellationToken cancellationToken)
         {
+            if (director == null)
+                throw new System.ArgumentNullException("director");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(director, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -841,32 +1069,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO body)
+        public virtual System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO director)
         {
-            return PersonUpdateDirectorAsync(body, System.Threading.CancellationToken.None);
+            return PersonUpdateDirectorAsync(director, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void PersonUpdateDirector(DirectorEditDTO body)
+        public virtual void PersonUpdateDirector(DirectorEditDTO director)
         {
-            System.Threading.Tasks.Task.Run(async () => await PersonUpdateDirectorAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await PersonUpdateDirectorAsync(director, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task PersonUpdateDirectorAsync(DirectorEditDTO director, System.Threading.CancellationToken cancellationToken)
         {
+            if (director == null)
+                throw new System.ArgumentNullException("director");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(director, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -924,14 +1152,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task PersonDeleteDirectorAsync(int id)
         {
             return PersonDeleteDirectorAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual void PersonDeleteDirector(int id)
         {
@@ -939,7 +1165,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task PersonDeleteDirectorAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -1007,14 +1232,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorListingDTO>> PersonListActorsAsync()
         {
             return PersonListActorsAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<ActorListingDTO> PersonListActors()
         {
@@ -1022,7 +1245,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorListingDTO>> PersonListActorsAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -1092,14 +1314,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<ActorDetailsDTO> PersonGetActorAsync(int id)
         {
             return PersonGetActorAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual ActorDetailsDTO PersonGetActor(int id)
         {
@@ -1107,7 +1327,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<ActorDetailsDTO> PersonGetActorAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -1181,32 +1400,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO body)
+        public virtual System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO actor)
         {
-            return PersonCreateActorAsync(body, System.Threading.CancellationToken.None);
+            return PersonCreateActorAsync(actor, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void PersonCreateActor(ActorCreateDTO body)
+        public virtual void PersonCreateActor(ActorCreateDTO actor)
         {
-            System.Threading.Tasks.Task.Run(async () => await PersonCreateActorAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await PersonCreateActorAsync(actor, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task PersonCreateActorAsync(ActorCreateDTO actor, System.Threading.CancellationToken cancellationToken)
         {
+            if (actor == null)
+                throw new System.ArgumentNullException("actor");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(actor, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -1264,32 +1483,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO body)
+        public virtual System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO actor)
         {
-            return PersonUpdateActorAsync(body, System.Threading.CancellationToken.None);
+            return PersonUpdateActorAsync(actor, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void PersonUpdateActor(ActorEditDTO body)
+        public virtual void PersonUpdateActor(ActorEditDTO actor)
         {
-            System.Threading.Tasks.Task.Run(async () => await PersonUpdateActorAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await PersonUpdateActorAsync(actor, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task PersonUpdateActorAsync(ActorEditDTO actor, System.Threading.CancellationToken cancellationToken)
         {
+            if (actor == null)
+                throw new System.ArgumentNullException("actor");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(actor, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -1347,14 +1566,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task PersonDeleteActorAsync(int id)
         {
             return PersonDeleteActorAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual void PersonDeleteActor(int id)
         {
@@ -1362,7 +1579,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task PersonDeleteActorAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -1430,14 +1646,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorPairs>> PersonGetActorPairsInSameMoviesAsync()
         {
             return PersonGetActorPairsInSameMoviesAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<ActorPairs> PersonGetActorPairsInSameMovies()
         {
@@ -1445,7 +1659,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ActorPairs>> PersonGetActorPairsInSameMoviesAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -1515,14 +1728,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorStatDTO>> PersonGetDirectorStatAsync()
         {
             return PersonGetDirectorStatAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<DirectorStatDTO> PersonGetDirectorStat()
         {
@@ -1530,7 +1741,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<DirectorStatDTO>> PersonGetDirectorStatAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -1600,14 +1810,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleListAsync()
         {
             return RoleListAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<RoleListingDTO> RoleList()
         {
@@ -1615,7 +1823,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleListAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -1685,14 +1892,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<RoleCommonDataDTO> RoleGetAsync(int id)
         {
             return RoleGetAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual RoleCommonDataDTO RoleGet(int id)
         {
@@ -1700,7 +1905,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<RoleCommonDataDTO> RoleGetAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -1774,32 +1978,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO body)
+        public virtual System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO role)
         {
-            return RoleCreateAsync(body, System.Threading.CancellationToken.None);
+            return RoleCreateAsync(role, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void RoleCreate(RoleCreateDTO body)
+        public virtual void RoleCreate(RoleCreateDTO role)
         {
-            System.Threading.Tasks.Task.Run(async () => await RoleCreateAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await RoleCreateAsync(role, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task RoleCreateAsync(RoleCreateDTO role, System.Threading.CancellationToken cancellationToken)
         {
+            if (role == null)
+                throw new System.ArgumentNullException("role");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(role, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -1857,32 +2061,32 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO body)
+        public virtual System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO role)
         {
-            return RoleUpdateAsync(body, System.Threading.CancellationToken.None);
+            return RoleUpdateAsync(role, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual void RoleUpdate(RoleEditDTO body)
+        public virtual void RoleUpdate(RoleEditDTO role)
         {
-            System.Threading.Tasks.Task.Run(async () => await RoleUpdateAsync(body, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
+            System.Threading.Tasks.Task.Run(async () => await RoleUpdateAsync(role, System.Threading.CancellationToken.None)).GetAwaiter().GetResult();
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO body, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task RoleUpdateAsync(RoleEditDTO role, System.Threading.CancellationToken cancellationToken)
         {
+            if (role == null)
+                throw new System.ArgumentNullException("role");
+
             var client_ = _httpClient;
             var disposeClient_ = false;
             try
             {
                 using (var request_ = new System.Net.Http.HttpRequestMessage())
                 {
-                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(role, JsonSerializerSettings);
                     var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
@@ -1940,14 +2144,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task RoleDeleteAsync(int id)
         {
             return RoleDeleteAsync(id, System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual void RoleDelete(int id)
         {
@@ -1955,7 +2157,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task RoleDeleteAsync(int id, System.Threading.CancellationToken cancellationToken)
         {
@@ -2023,14 +2224,12 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
             }
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleGetRolesWithActorsAndMovieTitlesAsync()
         {
             return RoleGetRolesWithActorsAndMovieTitlesAsync(System.Threading.CancellationToken.None);
         }
 
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual System.Collections.Generic.ICollection<RoleListingDTO> RoleGetRolesWithActorsAndMovieTitles()
         {
@@ -2038,7 +2237,6 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-        /// <returns>OK</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
         public virtual async System.Threading.Tasks.Task<System.Collections.Generic.ICollection<RoleListingDTO>> RoleGetRolesWithActorsAndMovieTitlesAsync(System.Threading.CancellationToken cancellationToken)
         {
@@ -2124,21 +2322,21 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         private static System.Threading.Tasks.Task<string> ReadAsStringAsync(System.Net.Http.HttpContent content, System.Threading.CancellationToken cancellationToken)
         {
-#if NET5_0_OR_GREATER
+    #if NET5_0_OR_GREATER
             return content.ReadAsStringAsync(cancellationToken);
-#else
+    #else
             return content.ReadAsStringAsync();
-#endif
+    #endif
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         private static System.Threading.Tasks.Task<System.IO.Stream> ReadAsStreamAsync(System.Net.Http.HttpContent content, System.Threading.CancellationToken cancellationToken)
         {
-#if NET5_0_OR_GREATER
+    #if NET5_0_OR_GREATER
             return content.ReadAsStreamAsync(cancellationToken);
-#else
+    #else
             return content.ReadAsStreamAsync();
-#endif
+    #endif
         }
 
         public bool ReadResponseAsString { get; set; }
@@ -2197,7 +2395,7 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
                     var field_ = System.Reflection.IntrospectionExtensions.GetTypeInfo(value.GetType()).GetDeclaredField(name);
                     if (field_ != null)
                     {
-                        var attribute = System.Reflection.CustomAttributeExtensions.GetCustomAttribute(field_, typeof(System.Runtime.Serialization.EnumMemberAttribute))
+                        var attribute = System.Reflection.CustomAttributeExtensions.GetCustomAttribute(field_, typeof(System.Runtime.Serialization.EnumMemberAttribute)) 
                             as System.Runtime.Serialization.EnumMemberAttribute;
                         if (attribute != null)
                         {
@@ -2209,13 +2407,13 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
                     return converted == null ? string.Empty : converted;
                 }
             }
-            else if (value is bool)
+            else if (value is bool) 
             {
                 return System.Convert.ToString((bool)value, cultureInfo).ToLowerInvariant();
             }
             else if (value is byte[])
             {
-                return System.Convert.ToBase64String((byte[])value);
+                return System.Convert.ToBase64String((byte[]) value);
             }
             else if (value is string[])
             {
@@ -2237,7 +2435,7 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
         }
     }
 
-
+    
 
 
 
@@ -2278,11 +2476,11 @@ namespace HSZF_11_Practice.ConsoleClient.HTTPClient
 
 }
 
-#pragma warning restore 108
-#pragma warning restore 114
-#pragma warning restore 472
-#pragma warning restore 612
-#pragma warning restore 649
+#pragma warning restore  108
+#pragma warning restore  114
+#pragma warning restore  472
+#pragma warning restore  612
+#pragma warning restore  649
 #pragma warning restore 1573
 #pragma warning restore 1591
 #pragma warning restore 8073
