@@ -168,9 +168,9 @@ namespace HSZF_11_Practice.ConsoleClient
                     {
                         var localI = i;
 
-                        Task.Run(() =>
+                        Task.Run(async () =>
                         {
-                            var movies = client.MovieList(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
+                            var movies = await client.MovieListAsync(new MovieListingConfigurator(1, 1000, localI)); // Syncronous call, but it is in a separate thread, so it will not block the main thread
 
                             var avgRating = movies.Any() ? movies.Average(x => x.Rating) : 0;
 
